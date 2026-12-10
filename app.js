@@ -296,7 +296,7 @@ TARGET language: ${target}.`;
         c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
         URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', q));
       };
-      img.onerror = () => rej(new Error('無法讀取這張照片'));
+      img.onerror = () => { URL.revokeObjectURL(url); rej(new Error(/heic|heif/i.test(file.type + file.name) ? '這張是 HEIC 格式，這個瀏覽器讀不了，請改用 JPG／PNG 或直接用手機拍' : '無法讀取這張照片')); };
       img.src = url;
     });
   }

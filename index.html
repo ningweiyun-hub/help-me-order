@@ -1343,7 +1343,7 @@
 
   /* ---------- 小工具 ---------- */
   let toastTimer;
-  function showToast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('is-show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('is-show'), 2600); }
+  function showToast(msg, ms = 2600) { const el = $('#toast'); el.textContent = msg; el.classList.add('is-show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('is-show'), ms); }
   function openSheet(id) { const s = $('#' + id); s.classList.add('is-open'); s.setAttribute('aria-hidden', 'false'); }
   function closeSheet(id) { const s = $('#' + id); s.classList.remove('is-open'); s.setAttribute('aria-hidden', 'true'); }
   document.querySelectorAll('.sheet-backdrop').forEach(b => b.addEventListener('click', e => { if (e.target === b || e.target.closest('[data-close]')) closeSheet(b.id); }));
@@ -1464,7 +1464,7 @@
     if (!files.length) return;
     MT.loading(t('AI 正在讀菜單，翻譯成' + MT.langOf(MT.settings().lang).label + '…\n大約 20–60 秒'));
     try { const id = await MT.scan(files); MT.loading(''); MT.openVisit(id); }
-    catch (e) { MT.loading(''); showToast(e.message); }
+    catch (e) { MT.loading(''); console.error(e); showToast(e.message, 10000); }  // 錯誤訊息留久一點，看得清楚原因
   }
   $('#scanCameraBtn').addEventListener('click', () => $('#camIn').click());
   $('#scanAlbumBtn').addEventListener('click', () => $('#albumIn').click());
