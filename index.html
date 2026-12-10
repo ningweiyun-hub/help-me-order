@@ -1052,6 +1052,34 @@
     @media (min-width: 500px) {
       .app-shell { height: min(844px, calc(100vh - 48px)); height: min(844px, calc(100dvh - 48px)); }
     }
+    /* AI 讀菜單等待畫面：小豆子吉祥物（Juice 吉祥物第 2 款的造型與動畫） */
+    .scan-wait { position: fixed; inset: 0; z-index: 960; background: #fff9f2; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 32px; text-align: center; font-family: 'Arimo', 'Noto Sans TC', sans-serif; color: #10100e; }
+    .scan-wait.is-open { display: flex; }
+    .scan-stage { position: relative; width: 200px; height: 200px; }
+    .scan-bubble { position: absolute; right: -6px; top: 4px; width: 92px; height: 54px; transform-origin: 20% 100%; animation: swBubble 380ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .scan-bubble.is-popping { animation: swBubble 280ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .scan-bubble .dot { animation: swDot 1.2s infinite ease-in-out; }
+    .scan-bubble .dot:nth-child(4) { animation-delay: .15s; } .scan-bubble .dot:nth-child(5) { animation-delay: .3s; }
+    .scan-mascot { position: absolute; left: 14px; bottom: 0; width: 150px; cursor: pointer; animation: swBob 1.6s ease-in-out infinite; -webkit-tap-highlight-color: transparent; }
+    .scan-mascot.is-hop { animation: swHop 520ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .scan-mascot .eye { transform-box: fill-box; transform-origin: center; animation: swBlink 4.8s infinite; }
+    .scan-mascot .blush { transition: fill 200ms ease; }
+    .scan-mascot.is-hop .blush { fill: #ff793b; }
+    .scan-mascot .arm-wave { transform-box: fill-box; transform-origin: 0% 100%; animation: swWave 1.6s ease-in-out infinite; }
+    .scan-title { font-size: 20px; font-weight: 700; letter-spacing: -0.04em; white-space: pre-line; line-height: 1.35; }
+    .scan-line { min-height: 22px; font-size: 15px; color: #5c5852; animation: swRise 600ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .scan-steps { display: flex; gap: 6px; margin-top: 2px; }
+    .scan-steps span { width: 8px; height: 8px; border-radius: 50%; background: #e9dfd3; transition: background 300ms ease, width 300ms ease; }
+    .scan-steps span.is-on { background: #ff6921; width: 22px; border-radius: 4px; }
+    .scan-hint { font-size: 12px; color: #d8b8a6; margin-top: 6px; }
+    @keyframes swBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @keyframes swHop { 0% { transform: translateY(0) scale(1); } 35% { transform: translateY(-34px) scale(1.04, .96); } 70% { transform: translateY(0) scale(1.06, .92); } 100% { transform: translateY(0) scale(1); } }
+    @keyframes swBlink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.12); } }
+    @keyframes swWave { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-14deg); } }
+    @keyframes swDot { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+    @keyframes swBubble { 0% { transform: scale(0.84); opacity: 0; } 70% { transform: scale(1.03); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes swRise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { .scan-wait * { animation: none !important; } }
     .settings-adv { margin-top: 12px; }
     .settings-adv summary { list-style: none; cursor: pointer; }
     .settings-adv summary::-webkit-details-marker { display: none; }
@@ -1097,6 +1125,35 @@
         </button>
       </header>
 
+  <!-- AI 讀菜單等待畫面（只在第二版） -->
+  <div class="scan-wait" id="scanWait" role="status" aria-live="polite">
+    <div class="scan-stage">
+      <svg class="scan-bubble" id="scanBubble" viewBox="0 0 92 54" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="88" height="38" rx="12" fill="#ffffff" stroke="#10100e" stroke-width="3"/>
+        <path d="M18 40 L10 52 L30 40 Z" fill="#ffffff" stroke="#10100e" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="16" y="36" width="16" height="6" fill="#ffffff"/>
+        <circle class="dot" cx="32" cy="21" r="4.5" fill="#10100e"/>
+        <circle class="dot" cx="46" cy="21" r="4.5" fill="#10100e"/>
+        <circle class="dot" cx="60" cy="21" r="4.5" fill="#ff6921"/>
+      </svg>
+      <svg class="scan-mascot" id="scanMascot" viewBox="0 0 120 130" fill="none" role="img" aria-label="吉祥物">
+        <path d="M46 98 L44 116" stroke="#10100e" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M74 98 L76 116" stroke="#10100e" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M28 66 C18 72, 20 82, 30 82" stroke="#10100e" stroke-width="6" stroke-linecap="round"/>
+        <path class="arm-wave" d="M90 54 C100 42, 102 26, 94 18" stroke="#10100e" stroke-width="6" stroke-linecap="round"/>
+        <ellipse cx="60" cy="64" rx="34" ry="38" fill="#fff1d8"/>
+        <ellipse class="blush" cx="40" cy="65" rx="7" ry="4.5" fill="#f4cdc0"/>
+        <ellipse class="blush" cx="80" cy="65" rx="7" ry="4.5" fill="#f4cdc0"/>
+        <circle class="eye" cx="48" cy="55" r="3.8" fill="#10100e"/>
+        <circle class="eye" cx="72" cy="55" r="3.8" fill="#10100e"/>
+        <path d="M54 67 Q60 73 66 67" stroke="#10100e" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="scan-title" id="scanTitle"></div>
+    <div class="scan-line" id="scanLine"></div>
+    <div class="scan-steps" id="scanSteps" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="scan-hint">點點小豆子</div>
+  </div>
       <input type="file" id="camIn" accept="image/*" capture="environment" hidden>
       <input type="file" id="albumIn" accept="image/*" multiple hidden>
 
@@ -1460,11 +1517,38 @@
   });
 
   /* ---------- 拍菜單 ---------- */
+  /* ---------- AI 讀菜單等待畫面：小豆子會換台詞，點它會跳一下、回一句話 ---------- */
+  const SCAN_STEPS = ['我在看這是什麼菜…', '把每道菜翻成你的語言…', '順便研究怎麼點比較道地…', '快好了，再等我一下！'];
+  const SCAN_POKES = ['別戳我，我在認真讀！', '這道看起來好好吃…', '嘿嘿，好癢！', '我也餓了…'];
+  let scanTimer = null, pokeTimer = null, scanStep = 0, pokeIdx = 0;
+  function setScanLine(text) {
+    const el = $('#scanLine'); el.textContent = text;
+    el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+    const b = $('#scanBubble'); b.classList.remove('is-popping'); void b.offsetWidth; b.classList.add('is-popping');
+  }
+  function showScanStep() {
+    setScanLine(SCAN_STEPS[scanStep]);
+    $('#scanSteps').querySelectorAll('span').forEach((d, i) => d.classList.toggle('is-on', i === scanStep));
+  }
+  function scanWait(on) {
+    clearInterval(scanTimer); clearTimeout(pokeTimer);
+    $('#scanWait').classList.toggle('is-open', on);
+    if (!on) return;
+    $('#scanTitle').textContent = 'AI 正在讀菜單，翻譯成' + MT.langOf(MT.settings().lang).label + '…\n大約 20–60 秒';
+    scanStep = 0; showScanStep();
+    scanTimer = setInterval(() => { if (scanStep < SCAN_STEPS.length - 1) { scanStep++; showScanStep(); } }, 9000);
+  }
+  $('#scanMascot').addEventListener('click', () => {
+    const m = $('#scanMascot'); m.classList.remove('is-hop'); void m.getBoundingClientRect(); m.classList.add('is-hop');
+    setScanLine(SCAN_POKES[pokeIdx++ % SCAN_POKES.length]);
+    clearTimeout(pokeTimer); pokeTimer = setTimeout(showScanStep, 2200);
+  });
+  $('#scanMascot').addEventListener('animationend', e => { if (e.animationName === 'swHop') e.currentTarget.classList.remove('is-hop'); });
   async function runScan(files) {
     if (!files.length) return;
-    MT.loading(t('AI 正在讀菜單，翻譯成' + MT.langOf(MT.settings().lang).label + '…\n大約 20–60 秒'));
-    try { const id = await MT.scan(files); MT.loading(''); MT.openVisit(id); }
-    catch (e) { MT.loading(''); console.error(e); showToast(e.message, 10000); }  // 錯誤訊息留久一點，看得清楚原因
+    scanWait(true);
+    try { const id = await MT.scan(files); scanWait(false); MT.openVisit(id); }
+    catch (e) { scanWait(false); console.error(e); showToast(e.message, 10000); }  // 錯誤訊息留久一點，看得清楚原因
   }
   $('#scanCameraBtn').addEventListener('click', () => $('#camIn').click());
   $('#scanAlbumBtn').addEventListener('click', () => $('#albumIn').click());
