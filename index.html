@@ -1072,6 +1072,20 @@
     .scan-steps span { width: 8px; height: 8px; border-radius: 50%; background: #e9dfd3; transition: background 300ms ease, width 300ms ease; }
     .scan-steps span.is-on { background: #ff6921; width: 22px; border-radius: 4px; }
     .scan-hint { font-size: 12px; color: #d8b8a6; margin-top: 6px; }
+    /* 翻譯完成：小豆子捧臉開心（Juice 吉祥物「看懂菜單」造型）＋彩紙 */
+    .scan-mascot .pose-happy { display: none; }
+    .scan-wait.is-done .scan-mascot .pose-wait { display: none; }
+    .scan-wait.is-done .scan-mascot .pose-happy { display: inline; }
+    .scan-wait.is-done .scan-mascot { animation: swCheer 700ms cubic-bezier(0.22, 1, 0.36, 1) 2; }
+    .scan-wait.is-done .scan-bubble .dot { display: none; }
+    .scan-bubble .tick { display: none; }
+    .scan-wait.is-done .scan-bubble .tick { display: inline; }
+    .scan-wait.is-done .scan-steps span { background: #ff6921; }
+    .scan-wait.is-done .scan-hint { visibility: hidden; }
+    .scan-confetti { position: absolute; left: 50%; top: 45%; width: 0; height: 0; pointer-events: none; }
+    .scan-confetti i { position: absolute; width: 10px; height: 10px; border-radius: 50%; opacity: 0; animation: swBurst 1100ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes swCheer { 0% { transform: translateY(0) scale(1); } 40% { transform: translateY(-28px) scale(1.05, .95); } 75% { transform: translateY(0) scale(1.06, .92); } 100% { transform: translateY(0) scale(1); } }
+    @keyframes swBurst { 0% { opacity: 1; transform: translate(0, 0) scale(.4); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--r)); } }
     @keyframes swBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
     @keyframes swHop { 0% { transform: translateY(0) scale(1); } 35% { transform: translateY(-34px) scale(1.04, .96); } 70% { transform: translateY(0) scale(1.06, .92); } 100% { transform: translateY(0) scale(1); } }
     @keyframes swBlink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.12); } }
@@ -1135,19 +1149,28 @@
         <circle class="dot" cx="32" cy="21" r="4.5" fill="#10100e"/>
         <circle class="dot" cx="46" cy="21" r="4.5" fill="#10100e"/>
         <circle class="dot" cx="60" cy="21" r="4.5" fill="#ff6921"/>
+        <path class="tick" d="M34 21 L43 29 L59 13" stroke="#ff6921" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
       <svg class="scan-mascot" id="scanMascot" viewBox="0 0 120 130" fill="none" role="img" aria-label="吉祥物">
         <path d="M46 98 L44 116" stroke="#10100e" stroke-width="6.5" stroke-linecap="round"/>
         <path d="M74 98 L76 116" stroke="#10100e" stroke-width="6.5" stroke-linecap="round"/>
-        <path d="M28 66 C18 72, 20 82, 30 82" stroke="#10100e" stroke-width="6" stroke-linecap="round"/>
-        <path class="arm-wave" d="M90 54 C100 42, 102 26, 94 18" stroke="#10100e" stroke-width="6" stroke-linecap="round"/>
+        <g class="pose-wait">
+          <path d="M28 66 C18 72, 20 82, 30 82" stroke="#10100e" stroke-width="6" stroke-linecap="round"/>
+          <path class="arm-wave" d="M90 54 C100 42, 102 26, 94 18" stroke="#10100e" stroke-width="6" stroke-linecap="round"/>
+        </g>
         <ellipse cx="60" cy="64" rx="34" ry="38" fill="#fff1d8"/>
         <ellipse class="blush" cx="40" cy="65" rx="7" ry="4.5" fill="#f4cdc0"/>
         <ellipse class="blush" cx="80" cy="65" rx="7" ry="4.5" fill="#f4cdc0"/>
         <circle class="eye" cx="48" cy="55" r="3.8" fill="#10100e"/>
         <circle class="eye" cx="72" cy="55" r="3.8" fill="#10100e"/>
-        <path d="M54 67 Q60 73 66 67" stroke="#10100e" stroke-width="2.8" stroke-linecap="round"/>
+        <g class="pose-wait"><path d="M54 67 Q60 73 66 67" stroke="#10100e" stroke-width="2.8" stroke-linecap="round"/></g>
+        <g class="pose-happy">
+          <path d="M26 68 C22 60, 28 54, 34 58" stroke="#10100e" stroke-width="6" stroke-linecap="round"/>
+          <path d="M94 68 C98 60, 92 54, 86 58" stroke="#10100e" stroke-width="6" stroke-linecap="round"/>
+          <path d="M53 67 Q60 75 67 67" stroke="#10100e" stroke-width="2.8" stroke-linecap="round"/>
+        </g>
       </svg>
+      <div class="scan-confetti" id="scanConfetti"></div>
     </div>
     <div class="scan-title" id="scanTitle"></div>
     <div class="scan-line" id="scanLine"></div>
@@ -1532,13 +1555,34 @@
   }
   function scanWait(on) {
     clearInterval(scanTimer); clearTimeout(pokeTimer);
-    $('#scanWait').classList.toggle('is-open', on);
+    $('#scanWait').classList.toggle('is-open', on); $('#scanWait').classList.remove('is-done'); $('#scanConfetti').innerHTML = '';
     if (!on) return;
     $('#scanTitle').textContent = 'AI 正在讀菜單，翻譯成' + MT.langOf(MT.settings().lang).label + '…\n大約 20–60 秒';
     scanStep = 0; showScanStep();
     scanTimer = setInterval(() => { if (scanStep < SCAN_STEPS.length - 1) { scanStep++; showScanStep(); } }, 9000);
   }
+  // 翻譯完成：小豆子捧臉開心、彩紙噴出，停一下再打開菜單
+  function scanCelebrate(id) {
+    clearInterval(scanTimer); clearTimeout(pokeTimer);
+    const v = MT.getVisit(id), n = (v?.sections || []).reduce((a, sec) => a + sec.items.length, 0);
+    const w = $('#scanWait'); w.classList.add('is-done');
+    $('#scanTitle').textContent = '看懂了！';
+    setScanLine('翻好 ' + n + ' 道菜，開動吧！');
+    const box = $('#scanConfetti'); box.innerHTML = '';
+    const colors = ['#ff6921', '#ff793b', '#f4cdc0', '#fff1d8', '#10100e'];
+    for (let i = 0; i < 26; i++) {
+      const c = document.createElement('i'), a = Math.random() * Math.PI * 2, d = 90 + Math.random() * 110;
+      c.style.background = colors[i % colors.length];
+      if (i % colors.length === 3) c.style.border = '2px solid #10100e';
+      c.style.setProperty('--dx', Math.cos(a) * d + 'px'); c.style.setProperty('--dy', Math.sin(a) * d - 40 + 'px'); c.style.setProperty('--r', (Math.random() * 360) + 'deg');
+      c.style.animationDelay = (Math.random() * 120) + 'ms';
+      if (i % 3 === 0) { c.style.borderRadius = '3px'; c.style.width = '7px'; c.style.height = '14px'; }
+      box.append(c);
+    }
+    return new Promise(r => setTimeout(r, 1900));
+  }
   $('#scanMascot').addEventListener('click', () => {
+    if ($('#scanWait').classList.contains('is-done')) return;
     const m = $('#scanMascot'); m.classList.remove('is-hop'); void m.getBoundingClientRect(); m.classList.add('is-hop');
     setScanLine(SCAN_POKES[pokeIdx++ % SCAN_POKES.length]);
     clearTimeout(pokeTimer); pokeTimer = setTimeout(showScanStep, 2200);
@@ -1547,7 +1591,7 @@
   async function runScan(files) {
     if (!files.length) return;
     scanWait(true);
-    try { const id = await MT.scan(files); scanWait(false); MT.openVisit(id); }
+    try { const id = await MT.scan(files); await scanCelebrate(id); MT.openVisit(id); }
     catch (e) { scanWait(false); console.error(e); showToast(e.message, 10000); }  // 錯誤訊息留久一點，看得清楚原因
   }
   $('#scanCameraBtn').addEventListener('click', () => $('#camIn').click());

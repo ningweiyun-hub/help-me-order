@@ -85,6 +85,7 @@ window.MT_I18N = (function () {
     '我也餓了…': ['我也饿了…', 'Now I’m hungry too…', 'Nu heb ik ook honger…', 'Ya me dio hambre…', 'Jetzt hab ich auch Hunger…', 'J’ai faim aussi…', 'ぼくもお腹すいた…', '나도 배고파…'],
     '點點小豆子': ['点点小豆子', 'Tap the little bean', 'Tik op het boontje', 'Toca al frijolito', 'Tipp die kleine Bohne an', 'Touche le petit haricot', '小豆ちゃんをタップしてね', '꼬마 콩을 눌러 봐'],
     '吉祥物': ['吉祥物', 'Mascot', 'Mascotte', 'Mascota', 'Maskottchen', 'Mascotte', 'マスコット', '마스코트'],
+    '看懂了！': ['看懂了！', 'Got it!', 'Gelukt!', '¡Listo!', 'Geschafft!', 'C’est bon !', 'わかった！', '다 읽었어!'],
     '語音模型': ['语音模型', 'Voice model', 'Spraakmodel', 'Modelo de voz', 'Sprachmodell', 'Modèle vocal', '音声モデル', '음성 모델'],
     'Multilingual v2（品質較好）': ['Multilingual v2（品质较好）', 'Multilingual v2 (better quality)', 'Multilingual v2 (betere kwaliteit)', 'Multilingual v2 (mejor calidad)', 'Multilingual v2 (bessere Qualität)', 'Multilingual v2 (meilleure qualité)', 'Multilingual v2（高品質）', 'Multilingual v2(품질 우선)'],
     'Flash v2.5（反應較快）': ['Flash v2.5（反应较快）', 'Flash v2.5 (faster)', 'Flash v2.5 (sneller)', 'Flash v2.5 (más rápido)', 'Flash v2.5 (schneller)', 'Flash v2.5 (plus rapide)', 'Flash v2.5（高速）', 'Flash v2.5(속도 우선)'],
@@ -175,6 +176,7 @@ window.MT_I18N = (function () {
     voices:     ['载入了 {n} 个声音', 'Loaded {n} voices', '{n} stemmen geladen', '{n} voces cargadas', '{n} Stimmen geladen', '{n} voix chargées', '{n} 件の声を読み込みました', '음성 {n}개를 불러왔어요'],
     updated:    ['已更新「{n}」评价', 'Rating saved for {n}', 'Beoordeling van {n} opgeslagen', 'Valoración de {n} guardada', 'Bewertung für {n} gespeichert', 'Avis sur {n} enregistré', '「{n}」の評価を保存しました', '「{n}」 평가를 저장했어요'],
     del:        ['删除「{n}」的记录？删除后无法恢复。', 'Delete {n}? This can’t be undone.', '{n} verwijderen? Dit kan niet ongedaan worden.', '¿Eliminar {n}? No se puede deshacer.', '{n} löschen? Nicht rückgängig zu machen.', 'Supprimer {n} ? Action irréversible.', '「{n}」の記録を削除しますか？元に戻せません。', '「{n}」 기록을 삭제할까요? 되돌릴 수 없어요.'],
+    done:       ['翻好 {n} 道菜，开动吧！', '{n} dishes translated — dig in!', '{n} gerechten vertaald — eet smakelijk!', '{n} platos traducidos, ¡a comer!', '{n} Gerichte übersetzt — guten Appetit!', '{n} plats traduits — bon appétit !', '{n} 品を翻訳したよ、いただきます！', '요리 {n}개 번역 완료, 맛있게 먹어!'],
     reading:    ['AI 正在读菜单，翻译成{n}…\n大约 20–60 秒', 'AI is reading the menu · {n}…\nAbout 20–60 seconds', 'AI leest het menu · {n}…\nOngeveer 20–60 seconden', 'La IA está leyendo el menú · {n}…\nUnos 20–60 segundos', 'KI liest die Karte · {n}…\nCa. 20–60 Sekunden', 'L’IA lit le menu · {n}…\nEnviron 20 à 60 secondes', 'AI がメニューを読み取り中・{n}…\n約 20〜60 秒', 'AI가 메뉴를 읽는 중 · {n}…\n약 20~60초'],
     lang:       ['翻译语言：{n}', 'Language: {n}', 'Taal: {n}', 'Idioma: {n}', 'Sprache: {n}', 'Langue : {n}', '言語：{n}', '언어: {n}'],
   };
@@ -183,7 +185,7 @@ window.MT_I18N = (function () {
     [/已記錄 (\d+) 間餐廳/g, 'recorded'], [/已翻譯 (\d+) 道料理/g, 'translated'],
     [/今天 (\d{1,2}:\d{2})/g, 'today'], [/(\d+) 天前/g, 'days'], [/載入了 (\d+) 個聲音/g, 'voices'],
     [/已更新「(.+?)」評價/g, 'updated'], [/刪除「(.+?)」的紀錄？刪除後無法復原。/g, 'del'],
-    [/AI 正在讀菜單，翻譯成(.+?)…\n大約 20–60 秒/g, 'reading'], [/翻譯語言：(.+)/g, 'lang'],
+    [/翻好 (\d+) 道菜，開動吧！/g, 'done'], [/AI 正在讀菜單，翻譯成(.+?)…\n大約 20–60 秒/g, 'reading'], [/翻譯語言：(.+)/g, 'lang'],
   ];
   const KEYS = Object.keys(D).sort((a, b) => b.length - a.length);
   const RE = new RegExp(KEYS.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
