@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Help me order! — Chez Lumière 翻譯菜單</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Arimo:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-page: #ffffff;
+    --bg-surface: #f7f7f7;
+    --bg-screen: #f5f5f5;
+    --bg-pill: #eeeeee;
+    --bg-dark: #000000;
+
+    --ink-primary: #111111;
+    --ink-secondary: #888888;
+    --ink-muted: #999999;
+    --ink-on-dark: #ffffff;
+
+    --brand-menu: #34d400;
+    --brand-glyph: #31d600;
+
+    --lime-pill: #effeae;
+    --lime-pill-ink: #24410b;
+    --lime-tile: #e9fb9e;
+    --lime-check: #eaffb0;
+    --lime-check-ink: #25440b;
+
+    --border-subtle: #f4f4f4;
+    --border-card: #f0f0f0;
+
+    --radius-card: 24px;
+    --radius-pill: 40px;
+
+    --font-sans: 'Arimo', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-diner-display: 'Alfa Slab One', 'Oswald', serif;
+    --font-diner-cond: 'Oswald', 'Noto Sans TC', sans-serif;
+    --font-serif-tc: 'Noto Serif TC', Georgia, serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    height: 100%;
+    font-family: var(--font-sans);
+    background: #ecece9;
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .stage {
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+
+  .app-shell {
+    position: relative;
+    width: 390px;
+    height: 844px;
+    background: var(--bg-screen);
+    border-radius: 44px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(17, 17, 17, 0.08);
+  }
+
+  @media (max-width: 430px) {
+    .stage {
+      padding: 0;
+      background: var(--bg-screen);
+    }
+    .app-shell {
+      width: 100%;
+      height: 100dvh;
+      border-radius: 0;
+      box-shadow: none;
+    }
+  }
+
+  /* iOS Status Bar */
+  .status-bar {
+    flex-shrink: 0;
+    height: 50px;
+    padding: 14px 26px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-page);
+    z-index: 10;
+  }
+
+  .status-time {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: var(--ink-primary);
+  }
+
+  .status-icons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink-primary);
+  }
+
+  /* App Top Bar */
+  .top-bar {
+    flex-shrink: 0;
+    padding: 6px 16px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--bg-page);
+    border-bottom: 1px solid var(--border-card);
+    z-index: 10;
+  }
+
+  .back-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-card);
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 150ms ease, transform 140ms ease;
+  }
+
+  .back-btn:active {
+    transform: scale(0.94);
+    background: var(--bg-pill);
+  }
+
+  .top-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .pill-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 36px;
+    padding: 0 11px 0 10px;
+    background: var(--bg-surface);
+    border: 1.5px solid var(--border-card);
+    border-radius: var(--radius-pill);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-primary);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 160ms ease, transform 140ms ease;
+  }
+
+  .pill-trigger:active {
+    transform: scale(0.97);
+    background: var(--bg-pill);
+  }
+
+  .lang-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--brand-glyph);
+    flex-shrink: 0;
+  }
+
+  .style-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: #c62828;
+    border: 1.5px solid #1b2838;
+    flex-shrink: 0;
+  }
+
+  /* Scrollable Main Area */
+  .screen-scroll {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 14px 14px 110px;
+    scrollbar-width: none;
+  }
+  .screen-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* =========================================================
+     AMERICAN DINER MENU SHEET (DEFAULT)
+     ========================================================= */
+  .menu-sheet {
+    position: relative;
+    background: #fbf4e4;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 8px 24px rgba(27, 40, 56, 0.10), 0 1px 3px rgba(0, 0, 0, 0.06);
+    animation: riseIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .menu-frame {
+    border: 2.5px solid #c62828;
+    border-radius: 6px;
+    padding: 4px;
+  }
+
+  .menu-inner {
+    border: 1px solid #1b2838;
+    border-radius: 3px;
+    padding: 16px 14px 18px;
+    background-image: radial-gradient(rgba(27, 40, 56, 0.04) 1px, transparent 0);
+    background-size: 16px 16px;
+  }
+
+  /* Diner Header */
+  .diner-header {
+    text-align: center;
+    padding-bottom: 14px;
+    border-bottom: 2px double #1b2838;
+    margin-bottom: 16px;
+  }
+
+  .diner-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-diner-cond);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #c62828;
+    margin-bottom: 4px;
+  }
+
+  .diner-title {
+    font-family: var(--font-diner-display);
+    font-size: 27px;
+    line-height: 1.1;
+    letter-spacing: 0.6px;
+    color: #1b2838;
+    text-shadow: 2px 2px 0 #e9d9b8;
+    text-transform: uppercase;
+  }
+
+  .diner-subline {
+    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    background: #1b2838;
+    color: #fbf4e4;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+  }
+
+  /* Category Banner */
+  .menu-section {
+    margin-bottom: 18px;
+  }
+
+  .menu-section:last-child {
+    margin-bottom: 0;
+  }
+
+  .section-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #c62828;
+    color: #fbf4e4;
+    padding: 6px 12px;
+    border-radius: 3px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 0 #1b2838;
+  }
+
+  .section-banner-zh {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .section-banner-orig {
+    font-family: var(--font-diner-cond);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0.92;
+  }
+
+  /* Dish Item */
+  .dish-item {
+    padding: 10px 0;
+    border-bottom: 1px dashed rgba(27, 40, 56, 0.22);
+    transition: background 150ms ease;
+  }
+
+  .dish-item:first-of-type {
+    padding-top: 2px;
+  }
+
+  .dish-item:last-child {
+    border-bottom: none;
+    padding-bottom: 2px;
+  }
+
+  .dish-item.is-ordered {
+    background: rgba(239, 254, 174, 0.35);
+    margin: 0 -8px;
+    padding: 10px 8px;
+    border-radius: 8px;
+    border-bottom-color: transparent;
+  }
+
+  .dish-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .dish-titles {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .dish-zh {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #1b2838;
+  }
+
+  .dish-orig-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 2px;
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: #7c5c43;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .dish-orig-btn:active {
+    color: #c62828;
+  }
+
+  .dish-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .dish-price {
+    font-family: var(--font-diner-cond);
+    font-size: 16px;
+    font-weight: 700;
+    color: #c62828;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.2px;
+  }
+
+  /* Add / Qty Stepper (App Native Control) */
+  .add-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1.5px solid #1b2838;
+    background: #ffffff;
+    color: #1b2838;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 130ms ease, background 150ms ease;
+  }
+
+  .add-btn:active {
+    transform: scale(0.9);
+    background: var(--lime-pill);
+  }
+
+  .qty-stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 30px;
+    padding: 0 3px;
+    border-radius: var(--radius-pill);
+    background: var(--lime-pill);
+    border: 1.5px solid var(--lime-pill-ink);
+    color: var(--lime-pill-ink);
+  }
+
+  .qty-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--lime-pill-ink);
+    font-size: 15px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .qty-btn:active {
+    background: rgba(36, 65, 11, 0.14);
+  }
+
+  .qty-val {
+    min-width: 16px;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dish-desc {
+    margin-top: 5px;
+    font-size: 12px;
+    line-height: 1.48;
+    color: #4d453b;
+  }
+
+  .diner-footer-note {
+    margin-top: 16px;
+    padding-top: 10px;
+    border-top: 2px double #1b2838;
+    text-align: center;
+    font-family: var(--font-diner-cond);
+    font-size: 10.5px;
+    letter-spacing: 1.2px;
+    color: #6b6155;
+    text-transform: uppercase;
+  }
+
+  /* =========================================================
+     ALTERNATE MENU STYLES (When switched via Style Picker)
+     ========================================================= */
+  /* 歐式小酒館 */
+  .menu-sheet.style-bistro {
+    background: #fcfaf5;
+  }
+  .menu-sheet.style-bistro .menu-frame {
+    border: 1.5px solid #2b2520;
+  }
+  .menu-sheet.style-bistro .menu-inner {
+    border: 1px solid #c5b49a;
+    background-image: none;
+  }
+  .menu-sheet.style-bistro .diner-title {
+    font-family: var(--font-serif-tc);
+    font-style: italic;
+    text-shadow: none;
+    color: #2b2520;
+  }
+  .menu-sheet.style-bistro .diner-eyebrow,
+  .menu-sheet.style-bistro .dish-price {
+    color: #7a2e2e;
+  }
+  .menu-sheet.style-bistro .section-banner {
+    background: transparent;
+    color: #2b2520;
+    box-shadow: none;
+    border-bottom: 1.5px solid #2b2520;
+    border-radius: 0;
+    padding: 4px 0;
+  }
+
+  /* 黑板咖啡館 */
+  .menu-sheet.style-chalkboard {
+    background: #232726;
+  }
+  .menu-sheet.style-chalkboard .menu-frame {
+    border: 2px dashed rgba(255, 255, 255, 0.35);
+  }
+  .menu-sheet.style-chalkboard .menu-inner {
+    border: none;
+    background-image: none;
+  }
+  .menu-sheet.style-chalkboard .diner-header,
+  .menu-sheet.style-chalkboard .diner-footer-note {
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+  .menu-sheet.style-chalkboard .diner-title,
+  .menu-sheet.style-chalkboard .dish-zh {
+    color: #f6f4ee;
+    text-shadow: none;
+  }
+  .menu-sheet.style-chalkboard .diner-eyebrow,
+  .menu-sheet.style-chalkboard .dish-price {
+    color: #f4d35e;
+  }
+  .menu-sheet.style-chalkboard .diner-subline {
+    background: rgba(255, 255, 255, 0.14);
+    color: #f6f4ee;
+  }
+  .menu-sheet.style-chalkboard .section-banner {
+    background: rgba(255, 255, 255, 0.1);
+    color: #f4d35e;
+    box-shadow: none;
+  }
+  .menu-sheet.style-chalkboard .dish-orig-btn {
+    color: #b7beb9;
+  }
+  .menu-sheet.style-chalkboard .dish-desc {
+    color: #cfd4d0;
+  }
+  .menu-sheet.style-chalkboard .dish-item {
+    border-bottom-color: rgba(255, 255, 255, 0.14);
+  }
+  .menu-sheet.style-chalkboard .dish-item.is-ordered {
+    background: rgba(239, 254, 174, 0.14);
+  }
+
+  /* 中式酒樓 */
+  .menu-sheet.style-chinese {
+    background: #fdf6ec;
+  }
+  .menu-sheet.style-chinese .menu-frame {
+    border: 2.5px solid #9e1b1b;
+  }
+  .menu-sheet.style-chinese .menu-inner {
+    border: 1px solid #c99a3b;
+    background-image: none;
+  }
+  .menu-sheet.style-chinese .diner-title {
+    font-family: var(--font-serif-tc);
+    color: #9e1b1b;
+    text-shadow: none;
+  }
+  .menu-sheet.style-chinese .section-banner {
+    background: #9e1b1b;
+    color: #fde8b2;
+    box-shadow: 0 2px 0 #c99a3b;
+  }
+  .menu-sheet.style-chinese .dish-price {
+    color: #9e1b1b;
+  }
+
+  /* 日式和風 */
+  .menu-sheet.style-japanese {
+    background: #f8f5ee;
+  }
+  .menu-sheet.style-japanese .menu-frame {
+    border: 1px solid #3c3a36;
+  }
+  .menu-sheet.style-japanese .menu-inner {
+    border: none;
+    background-image: none;
+  }
+  .menu-sheet.style-japanese .diner-title {
+    font-family: var(--font-serif-tc);
+    font-size: 24px;
+    letter-spacing: 3px;
+    color: #22211e;
+    text-shadow: none;
+  }
+  .menu-sheet.style-japanese .section-banner {
+    background: #2f3b35;
+    color: #f8f5ee;
+    box-shadow: none;
+  }
+  .menu-sheet.style-japanese .dish-price {
+    color: #2f3b35;
+  }
+
+  /* 北歐極簡 */
+  .menu-sheet.style-nordic {
+    background: #ffffff;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  }
+  .menu-sheet.style-nordic .menu-frame,
+  .menu-sheet.style-nordic .menu-inner {
+    border: none;
+    background-image: none;
+  }
+  .menu-sheet.style-nordic .diner-header {
+    border-bottom: 1px solid #e8e8e8;
+  }
+  .menu-sheet.style-nordic .diner-title {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.5px;
+    color: #111111;
+    text-shadow: none;
+  }
+  .menu-sheet.style-nordic .diner-eyebrow {
+    color: #888888;
+  }
+  .menu-sheet.style-nordic .diner-subline {
+    background: #f3f3f3;
+    color: #555555;
+  }
+  .menu-sheet.style-nordic .section-banner {
+    background: #f5f5f5;
+    color: #111111;
+    box-shadow: none;
+  }
+  .menu-sheet.style-nordic .dish-price {
+    color: #111111;
+  }
+
+  /* =========================================================
+     BOTTOM ORDER BAR (Reuses Main Screen Frosted Bar & Lime/Ink)
+     ========================================================= */
+  .bottom-order-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(16px);
+    border-top: 1px solid var(--border-card);
+    padding: 12px 16px 28px;
+    z-index: 20;
+  }
+
+  .order-cta-btn {
+    width: 100%;
+    height: 52px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: var(--ink-primary);
+    color: var(--ink-on-dark);
+    padding: 0 10px 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 140ms ease, opacity 150ms ease;
+  }
+
+  .order-cta-btn:active {
+    transform: scale(0.985);
+  }
+
+  .order-cta-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .order-count-badge {
+    min-width: 28px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: var(--radius-pill);
+    background: var(--lime-pill);
+    color: var(--lime-pill-ink);
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .order-cta-text {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+
+  .order-cta-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.14);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--lime-pill);
+  }
+
+  .home-indicator {
+    position: absolute;
+    bottom: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 134px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--ink-primary);
+    opacity: 0.9;
+    z-index: 25;
+    pointer-events: none;
+  }
+
+  /* =========================================================
+     BOTTOM SHEETS (Language, Style, Show to Waiter)
+     ========================================================= */
+  .sheet-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(17, 17, 17, 0.36);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms ease;
+    z-index: 40;
+  }
+
+  .sheet-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .sheet {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #ffffff;
+    border-radius: 26px 26px 0 0;
+    padding: 12px 20px 34px;
+    transform: translateY(100%);
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 50;
+    max-height: 75%;
+    overflow-y: auto;
+  }
+
+  .sheet.is-open {
+    transform: translateY(0);
+  }
+
+  .sheet-handle {
+    width: 36px;
+    height: 4px;
+    border-radius: 2px;
+    background: #dedede;
+    margin: 0 auto 14px;
+  }
+
+  .sheet-title {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    margin-bottom: 14px;
+  }
+
+  .option-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    background: var(--bg-surface);
+    border: 1.5px solid transparent;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-primary);
+    cursor: pointer;
+    transition: background 140ms ease, border-color 140ms ease;
+  }
+
+  .option-btn.is-selected {
+    background: var(--lime-pill);
+    border-color: var(--lime-pill-ink);
+    color: var(--lime-pill-ink);
+  }
+
+  /* Waiter Sheet */
+  .waiter-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .waiter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    background: var(--bg-surface);
+    border-radius: 16px;
+  }
+
+  .waiter-orig {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .waiter-zh {
+    font-size: 12px;
+    color: var(--ink-secondary);
+    margin-top: 2px;
+  }
+
+  .waiter-qty {
+    padding: 5px 11px;
+    border-radius: var(--radius-pill);
+    background: var(--lime-pill);
+    color: var(--lime-pill-ink);
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .sheet-action-btn {
+    width: 100%;
+    height: 48px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: var(--ink-primary);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+
+  /* Toast */
+  .toast {
+    position: absolute;
+    top: 62px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-12px);
+    background: var(--ink-primary);
+    color: #ffffff;
+    padding: 9px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease, transform 200ms ease;
+    z-index: 60;
+    white-space: nowrap;
+  }
+
+  .toast.is-visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @keyframes riseIn {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+<link rel="icon" href="images/app-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<div class="stage">
+  <div class="app-shell" role="application" aria-label="Help me order! 翻譯後菜單">
+
+    <!-- iOS Status Bar -->
+    <div class="status-bar" aria-hidden="true">
+      <span class="status-time">9:41</span>
+      <div class="status-icons">
+        <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor">
+          <rect x="0" y="7" width="3" height="5" rx="1"/>
+          <rect x="4.5" y="5" width="3" height="7" rx="1"/>
+          <rect x="9" y="2.5" width="3" height="9.5" rx="1"/>
+          <rect x="13.5" y="0" width="3" height="12" rx="1"/>
+        </svg>
+        <svg width="24" height="12" viewBox="0 0 24 12" fill="none">
+          <rect x="0.75" y="1" width="19.5" height="10" rx="2.5" stroke="currentColor" stroke-width="1.4"/>
+          <rect x="2.5" y="2.8" width="14" height="6.4" rx="1.2" fill="currentColor"/>
+          <path d="M22 4.2v3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- App Top Bar -->
+    <header class="top-bar">
+      <button type="button" class="back-btn" id="backBtn" aria-label="返回首頁">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+      </button>
+
+      <div class="top-controls">
+        <button type="button" class="pill-trigger" id="styleBtn" aria-haspopup="dialog">
+          <span class="style-swatch" id="styleSwatch" aria-hidden="true"></span>
+          <span id="currentStyleLabel">美式餐館</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+
+        <button type="button" class="pill-trigger" id="langBtn" aria-haspopup="dialog">
+          <span class="lang-dot" aria-hidden="true"></span>
+          <span id="currentLangLabel">繁體中文</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Scrollable Translated Menu -->
+    <main class="screen-scroll">
+      <article class="menu-sheet style-diner" id="menuSheet" aria-label="Chez Lumière 翻譯菜單">
+        <div class="menu-frame">
+          <div class="menu-inner">
+
+            <!-- Restaurant Header -->
+            <header class="diner-header">
+              <div class="diner-eyebrow">★ TRANSLATED DINER MENU ★</div>
+              <h1 class="diner-title">Chez Lumière</h1>
+              <div class="diner-subline">
+                <span id="menuSrcLang">Français</span>
+                <span>→</span>
+                <span id="menuTargetLang">繁體中文</span>
+              </div>
+            </header>
+
+            <!-- Menu Categories Container -->
+            <div id="menuContainer"></div>
+
+            <footer class="diner-footer-note">
+              ★ 點擊原文可播放原文發音 ★
+            </footer>
+
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Bottom Order Bar -->
+    <div class="bottom-order-bar">
+      <button type="button" class="order-cta-btn" id="waiterBtn">
+        <span class="order-cta-left">
+          <span class="order-count-badge" id="totalCountBadge">3</span>
+          <span class="order-cta-text" id="orderSummaryText">已點 3 份 · 給店員看</span>
+        </span>
+        <span class="order-cta-right">
+          <span id="totalPriceLabel">37 €</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+
+    <div class="home-indicator" aria-hidden="true"></div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Backdrop -->
+    <div class="sheet-backdrop" id="backdrop"></div>
+
+    <!-- Language Picker Sheet -->
+    <div class="sheet" id="langSheet" role="dialog" aria-modal="true" aria-labelledby="langSheetTitle">
+      <div class="sheet-handle"></div>
+      <h3 class="sheet-title" id="langSheetTitle">翻譯成</h3>
+      <div class="option-grid" id="langGrid"></div>
+    </div>
+
+    <!-- Menu Style Picker Sheet -->
+    <div class="sheet" id="styleSheet" role="dialog" aria-modal="true" aria-labelledby="styleSheetTitle">
+      <div class="sheet-handle"></div>
+      <h3 class="sheet-title" id="styleSheetTitle">菜單風格</h3>
+      <div class="option-grid" id="styleGrid"></div>
+    </div>
+
+    <!-- Show to Waiter Sheet -->
+    <div class="sheet" id="waiterSheet" role="dialog" aria-modal="true" aria-labelledby="waiterSheetTitle">
+      <div class="sheet-handle"></div>
+      <h3 class="sheet-title" id="waiterSheetTitle">給店員看</h3>
+      <div class="waiter-list" id="waiterList"></div>
+      <button type="button" class="sheet-action-btn" id="speakOrderBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+          <path d="M19 5a9 9 0 0 1 0 14"/>
+        </svg>
+        <span>唸給店員聽</span>
+      </button>
+      <button type="button" class="sheet-action-btn" id="listenBtn">🎤 聽店員說</button>
+      <div class="mt-heard" hidden></div>
+    </div>
+
+  </div>
+</div>
+
+<script src="i18n.js"></script>
+<script src="samples.js"></script>
+<script src="app.js"></script>
+<script>
+  (function () {
+    const PAGE_STYLE = 'diner';
+    const styles = [
+      { id: 'bistro', label: '歐式小酒館', swatch: '#7a2e2e' },
+      { id: 'chinese', label: '中式酒樓', swatch: '#9e1b1b' },
+      { id: 'washoku', label: '日式和風', swatch: '#2f3b35' },
+      { id: 'chalk', label: '黑板咖啡館', swatch: '#232726' },
+      { id: 'diner', label: '美式餐館', swatch: '#c62828' },
+      { id: 'nordic', label: '北歐極簡', swatch: '#111111' }
+    ];
+    const esc = MT.esc;
+    let vw = MT.view();
+
+    const menuContainer = document.getElementById('menuContainer');
+    const backdrop = document.getElementById('backdrop');
+    const langSheet = document.getElementById('langSheet');
+    const styleSheet = document.getElementById('styleSheet');
+    const waiterSheet = document.getElementById('waiterSheet');
+    const langGrid = document.getElementById('langGrid');
+    const styleGrid = document.getElementById('styleGrid');
+    const waiterList = document.getElementById('waiterList');
+    const toast = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 1800);
+    }
+
+    function closeSheets() {
+      backdrop.classList.remove('is-open');
+      langSheet.classList.remove('is-open');
+      styleSheet.classList.remove('is-open');
+      waiterSheet.classList.remove('is-open');
+    }
+
+    function findItem(id) {
+      return vw.sections.flatMap(s => s.items).find(i => i.id === id);
+    }
+
+    function updateOrderSummary() {
+      document.getElementById('totalCountBadge').textContent = vw.count;
+      document.getElementById('orderSummaryText').textContent = vw.count > 0 ? `已點 ${vw.count} 份 · 給店員看` : '尚未加點餐點';
+      document.getElementById('totalPriceLabel').textContent = vw.count > 0 ? vw.totalText : '';
+    }
+
+    function renderHeader() {
+      document.getElementById('menuSheet').setAttribute('aria-label', `${vw.restaurant} 翻譯菜單`);
+      document.querySelector('.diner-title').textContent = vw.restaurant;
+      document.getElementById('menuSrcLang').textContent = vw.srcName;
+      document.getElementById('menuTargetLang').textContent = vw.langLabel;
+      document.getElementById('currentLangLabel').textContent = vw.langLabel;
+      const me = styles.find(s => s.id === PAGE_STYLE);
+      document.getElementById('currentStyleLabel').textContent = me.label;
+      document.getElementById('styleSwatch').style.background = me.swatch;
+    }
+
+    function renderMenu() {
+      menuContainer.innerHTML = vw.sections.map(sec => `
+        <section class="menu-section">
+          <div class="section-banner">
+            <span class="section-banner-zh">${esc(sec.title)}</span>
+            ${sec.title !== sec.orig ? `<span class="section-banner-orig">${esc(sec.orig)}</span>` : ''}
+          </div>
+          ${sec.items.map(item => {
+            const controlHtml = item.qty > 0
+              ? `<div class="qty-stepper" aria-label="${esc(item.name)} 份數">
+                   <button type="button" class="qty-btn" data-action="dec" data-id="${esc(item.id)}" aria-label="減少一份">−</button>
+                   <span class="qty-val">${item.qty}</span>
+                   <button type="button" class="qty-btn" data-action="inc" data-id="${esc(item.id)}" aria-label="加點一份">＋</button>
+                 </div>`
+              : `<button type="button" class="add-btn" data-action="inc" data-id="${esc(item.id)}" aria-label="加點 ${esc(item.name)}">＋</button>`;
+            return `
+          <div class="dish-item${item.qty > 0 ? ' is-ordered' : ''}" data-dish="${esc(item.id)}">
+            <div class="dish-top">
+              <div class="dish-titles">
+                <div class="dish-zh">${esc(item.name)}</div>
+                <button type="button" class="dish-orig-btn" data-speak="${esc(item.id)}">
+                  <span>${esc(item.orig)}</span>
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="dish-right">
+                ${item.price ? `<span class="dish-price">${esc(item.price)}</span>` : ''}
+                ${controlHtml}
+              </div>
+            </div>
+            ${item.desc ? `<p class="dish-desc">${esc(item.desc)}</p>` : ''}
+          </div>`;
+          }).join('')}
+        </section>`).join('');
+      updateOrderSummary();
+    }
+
+    menuContainer.addEventListener('click', (e) => {
+      const speakBtn = e.target.closest('[data-speak]');
+      if (speakBtn) {
+        e.stopPropagation();
+        const it = findItem(speakBtn.dataset.speak);
+        if (it) MT.speakOriginal(it.orig, speakBtn);
+        return;
+      }
+      const actionBtn = e.target.closest('[data-action]');
+      if (actionBtn) {
+        e.stopPropagation();
+        MT.addQty(actionBtn.dataset.id, actionBtn.dataset.action === 'inc' ? 1 : -1);
+        return;
+      }
+      const row = e.target.closest('[data-dish]');
+      if (row) MT.openDish(row.dataset.dish);
+    });
+
+    function renderLangGrid() {
+      langGrid.innerHTML = '';
+      MT.LANGS.forEach(lang => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn' + (lang.code === vw.lang ? ' is-selected' : '');
+        btn.innerHTML = `<span>${esc(lang.label)}</span>` + (lang.code === vw.lang
+          ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+          : '');
+        btn.addEventListener('click', () => {
+          closeSheets();
+          MT.setLang(lang.code);
+        });
+        langGrid.appendChild(btn);
+      });
+    }
+
+    function renderStyleGrid() {
+      styleGrid.innerHTML = '';
+      styles.forEach(st => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn' + (st.id === PAGE_STYLE ? ' is-selected' : '');
+        btn.innerHTML = `<span>${esc(st.label)}</span>` + (st.id === PAGE_STYLE
+          ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+          : '');
+        btn.addEventListener('click', () => {
+          closeSheets();
+          if (st.id !== PAGE_STYLE) MT.setStyle(st.id);
+        });
+        styleGrid.appendChild(btn);
+      });
+    }
+
+    function renderWaiterList() {
+      document.getElementById('waiterSheetTitle').textContent = '給店員看';
+      let html = `<div class="waiter-row"><div>
+        <div class="waiter-orig">${esc(vw.intro)}</div>
+        ${vw.introTr ? `<div class="waiter-zh">${esc(vw.introTr)}</div>` : ''}
+      </div></div>`;
+      if (!vw.lines.length) {
+        html += `<div style="text-align:center;color:#888;padding:18px 0;font-size:14px;">尚未加點任何餐點</div>`;
+      }
+      html += vw.lines.map(item => `
+        <div class="waiter-row">
+          <div>
+            <div class="waiter-orig">${esc(item.orig)}</div>
+            <div class="waiter-zh">${esc(item.name)}${item.price ? ' · ' + esc(item.price) : ''}</div>
+          </div>
+          <span class="waiter-qty">× ${item.qty}</span>
+        </div>`).join('');
+      waiterList.innerHTML = html;
+    }
+
+    function openWaiterSheet() {
+      if (vw.count === 0) { showToast('先點選想吃的菜'); return; }
+      renderWaiterList();
+      backdrop.classList.add('is-open');
+      waiterSheet.classList.add('is-open');
+    }
+
+    function render() {
+      vw = MT.view();
+      renderHeader();
+      renderMenu();
+      if (waiterSheet.classList.contains('is-open')) renderWaiterList();
+      if (vw.translating) showToast('翻譯中…');
+    }
+
+    document.getElementById('langBtn').addEventListener('click', () => {
+      renderLangGrid();
+      backdrop.classList.add('is-open');
+      langSheet.classList.add('is-open');
+    });
+
+    document.getElementById('styleBtn').addEventListener('click', () => {
+      renderStyleGrid();
+      backdrop.classList.add('is-open');
+      styleSheet.classList.add('is-open');
+    });
+
+    document.getElementById('waiterBtn').addEventListener('click', openWaiterSheet);
+    document.getElementById('speakOrderBtn').addEventListener('click', (e) => {
+      MT.speakOrder(e.currentTarget);
+    });
+    document.getElementById('listenBtn').addEventListener('click', (e) => {
+      MT.listen(e.currentTarget, waiterSheet.querySelector('.mt-heard'));
+    });
+    document.getElementById('backBtn').addEventListener('click', () => {
+      MT.goHome();
+    });
+    backdrop.addEventListener('click', closeSheets);
+
+    MT.onChange(() => render());
+    render();
+  })();
+</script>
+</body>
+</html>

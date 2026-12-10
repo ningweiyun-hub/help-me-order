@@ -1,0 +1,18 @@
+/* Help me order! 的 Logo（Juice 吉祥物第 2 款）：吉祥物＋文字標誌，所有頁面共用。字型與文字標誌樣式照原稿。 */
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Arimo:wght@400;700&display=swap');
+.hmo-logo { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+.hmo-mascot { display: block; height: 1.45em; width: auto; flex-shrink: 0; }
+.hmo-wordmark {
+  display: inline-flex; align-items: baseline; gap: 0.22em;
+  font-family: 'Arimo', 'Noto Sans TC', sans-serif; font-weight: 700; letter-spacing: -0.04em;
+  color: #10100e; line-height: 1; user-select: none; white-space: nowrap;
+}
+.hmo-wordmark .w-help {
+  font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: 0.66em;
+  letter-spacing: -0.02em; display: inline-block; transform: translateY(0.03em);
+}
+
+/* 電腦上：手機框高度不超過視窗（上下各留 24px），避免上下被切掉 */
+@media (min-width: 500px) {
+  .app-shell { height: min(844px, calc(100vh - 48px)); height: min(844px, calc(100dvh - 48px)); }
+}

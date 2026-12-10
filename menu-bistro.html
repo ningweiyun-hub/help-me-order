@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Help me order! — Chez Lumière 翻譯菜單</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-page: #ffffff;
+    --bg-surface: #f7f7f7;
+    --bg-screen: #f5f5f5;
+    --bg-pill: #eeeeee;
+    --bg-dark: #000000;
+
+    --ink-primary: #111111;
+    --ink-secondary: #888888;
+    --ink-muted: #999999;
+    --ink-on-dark: #ffffff;
+
+    --brand-menu: #34d400;
+    --brand-glyph: #31d600;
+
+    --lime-pill: #effeae;
+    --lime-pill-ink: #24410b;
+    --lime-tile: #e9fb9e;
+    --lime-check: #eaffb0;
+    --lime-check-ink: #25440b;
+
+    --border-subtle: #f4f4f4;
+    --border-card: #f0f0f0;
+
+    --radius-card: 24px;
+    --radius-tile: 12px;
+    --radius-pill: 40px;
+
+    --font-sans: 'Arimo', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-bistro: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif;
+    --font-serif-tc: 'Noto Serif TC', Georgia, serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    height: 100%;
+    font-family: var(--font-sans);
+    background: #ecece9;
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .stage {
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+
+  .app-shell {
+    position: relative;
+    width: 390px;
+    height: 844px;
+    background: var(--bg-page);
+    border-radius: 44px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(17, 17, 17, 0.08);
+  }
+
+  @media (max-width: 430px) {
+    .stage {
+      padding: 0;
+      background: var(--bg-page);
+    }
+    .app-shell {
+      width: 100%;
+      height: 100dvh;
+      border-radius: 0;
+      box-shadow: none;
+    }
+  }
+
+  /* iOS Status Bar */
+  .status-bar {
+    flex-shrink: 0;
+    height: 50px;
+    padding: 14px 26px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-page);
+    z-index: 10;
+  }
+
+  .status-time {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: var(--ink-primary);
+  }
+
+  .status-icons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink-primary);
+  }
+
+  /* App Top Bar */
+  .top-bar {
+    flex-shrink: 0;
+    padding: 4px 16px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--bg-page);
+  }
+
+  .top-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-card);
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 150ms ease, transform 140ms ease;
+  }
+
+  .icon-btn:active {
+    transform: scale(0.95);
+    background: var(--bg-pill);
+  }
+
+  .wordmark-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    line-height: 1;
+  }
+
+  .wordmark-menu {
+    color: var(--brand-menu);
+  }
+
+  .wordmark-traveler {
+    color: var(--ink-primary);
+  }
+
+  .lang-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 11px 0 10px;
+    background: var(--bg-surface);
+    border: 1.5px solid var(--border-card);
+    border-radius: var(--radius-pill);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-primary);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 160ms ease, transform 140ms ease;
+  }
+
+  .lang-trigger:active {
+    transform: scale(0.97);
+    background: var(--bg-pill);
+  }
+
+  .lang-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--brand-glyph);
+    flex-shrink: 0;
+  }
+
+  /* Style Switcher Rail */
+  .style-rail-wrap {
+    flex-shrink: 0;
+    background: var(--bg-page);
+    border-bottom: 1px solid var(--border-card);
+    padding: 2px 0 10px;
+  }
+
+  .style-rail {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 0 16px;
+    scrollbar-width: none;
+  }
+
+  .style-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .style-chip {
+    flex-shrink: 0;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--border-card);
+    background: var(--bg-surface);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    cursor: pointer;
+    transition: background 160ms ease, color 160ms ease, border-color 160ms ease, transform 140ms ease;
+  }
+
+  .style-chip:active {
+    transform: scale(0.96);
+  }
+
+  .style-chip.is-active {
+    background: var(--lime-pill);
+    border-color: var(--lime-pill-ink);
+    color: var(--lime-pill-ink);
+  }
+
+  /* Scrollable Main Area */
+  .screen-scroll {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 14px 16px 112px;
+    background: var(--bg-screen);
+    scrollbar-width: none;
+  }
+
+  .screen-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* =========================================================
+     MENU PAPER — DEFAULT: 歐式小酒館 (European Bistro)
+     ========================================================= */
+  .menu-paper {
+    --m-bg: #fbf7ef;
+    --m-border: #d5c7ae;
+    --m-border-inner: #e6dcc8;
+    --m-ink: #271e17;
+    --m-ink-sub: #6b5b4c;
+    --m-accent: #7a2e25;
+    --m-divider: #dfd3be;
+    --m-btn-bg: #f1e9da;
+    --m-btn-ink: #271e17;
+    --m-btn-active-bg: #271e17;
+    --m-btn-active-ink: #fbf7ef;
+    --m-font-head: var(--font-bistro);
+    --m-font-body: var(--font-sans);
+
+    position: relative;
+    background: var(--m-bg);
+    color: var(--m-ink);
+    border-radius: 6px;
+    padding: 7px;
+    box-shadow: 0 10px 28px rgba(39, 30, 23, 0.08), 0 1px 3px rgba(39, 30, 23, 0.06);
+    border: 1px solid var(--m-border);
+    transition: background 240ms ease, color 240ms ease, border-color 240ms ease;
+    animation: riseIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .menu-frame {
+    border: 1px solid var(--m-border-inner);
+    border-radius: 3px;
+    padding: 20px 16px 24px;
+    transition: border-color 240ms ease;
+  }
+
+  /* Menu Themes */
+  .menu-paper[data-theme="chinese"] {
+    --m-bg: #faf4e8;
+    --m-border: #b83a2d;
+    --m-border-inner: #d89b6a;
+    --m-ink: #261815;
+    --m-ink-sub: #6e4e44;
+    --m-accent: #b83a2d;
+    --m-divider: #e4cfa9;
+    --m-btn-bg: #f3e6cf;
+    --m-btn-ink: #261815;
+    --m-btn-active-bg: #b83a2d;
+    --m-btn-active-ink: #fffaf2;
+    --m-font-head: var(--font-serif-tc);
+  }
+
+  .menu-paper[data-theme="japanese"] {
+    --m-bg: #f7f5ee;
+    --m-border: #d8d3c6;
+    --m-border-inner: transparent;
+    --m-ink: #1e2226;
+    --m-ink-sub: #696e73;
+    --m-accent: #b5382a;
+    --m-divider: #e3dfd4;
+    --m-btn-bg: #ece8dc;
+    --m-btn-ink: #1e2226;
+    --m-btn-active-bg: #1e2226;
+    --m-btn-active-ink: #f7f5ee;
+    --m-font-head: var(--font-serif-tc);
+  }
+
+  .menu-paper[data-theme="chalkboard"] {
+    --m-bg: #232825;
+    --m-border: #48504b;
+    --m-border-inner: rgba(242, 238, 226, 0.25);
+    --m-ink: #f2eee2;
+    --m-ink-sub: #b4b8b0;
+    --m-accent: #e5cb8b;
+    --m-divider: rgba(242, 238, 226, 0.16);
+    --m-btn-bg: rgba(255, 255, 255, 0.1);
+    --m-btn-ink: #f2eee2;
+    --m-btn-active-bg: #effeae;
+    --m-btn-active-ink: #24410b;
+    --m-font-head: var(--font-bistro);
+  }
+
+  .menu-paper[data-theme="diner"] {
+    --m-bg: #fffdf7;
+    --m-border: #c8332b;
+    --m-border-inner: #1d3557;
+    --m-ink: #1d2633;
+    --m-ink-sub: #5d6775;
+    --m-accent: #c8332b;
+    --m-divider: #e7e1d3;
+    --m-btn-bg: #f3efe4;
+    --m-btn-ink: #1d2633;
+    --m-btn-active-bg: #c8332b;
+    --m-btn-active-ink: #ffffff;
+    --m-font-head: var(--font-sans);
+  }
+
+  .menu-paper[data-theme="nordic"] {
+    --m-bg: #ffffff;
+    --m-border: #e6e6e2;
+    --m-border-inner: transparent;
+    --m-ink: #191918;
+    --m-ink-sub: #767672;
+    --m-accent: #191918;
+    --m-divider: #ecece8;
+    --m-btn-bg: #f3f3f0;
+    --m-btn-ink: #191918;
+    --m-btn-active-bg: #191918;
+    --m-btn-active-ink: #ffffff;
+    --m-font-head: var(--font-sans);
+  }
+
+  /* Bistro Header */
+  .menu-header {
+    text-align: center;
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--m-divider);
+  }
+
+  .menu-eyebrow {
+    font-family: var(--m-font-head);
+    font-size: 11px;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: var(--m-accent);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+
+  .restaurant-name {
+    font-family: var(--m-font-head);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.4px;
+    color: var(--m-ink);
+  }
+
+  .menu-submeta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--m-ink-sub);
+    letter-spacing: 0.3px;
+  }
+
+  .menu-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+    color: var(--m-accent);
+    opacity: 0.7;
+  }
+
+  .menu-ornament::before,
+  .menu-ornament::after {
+    content: '';
+    width: 34px;
+    height: 1px;
+    background: var(--m-divider);
+  }
+
+  /* Menu Category */
+  .menu-section {
+    margin-bottom: 22px;
+  }
+
+  .menu-section:last-child {
+    margin-bottom: 0;
+  }
+
+  .cat-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed var(--m-divider);
+  }
+
+  .cat-zh {
+    font-family: var(--m-font-head);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--m-accent);
+    letter-spacing: 1.2px;
+  }
+
+  .cat-orig {
+    font-family: var(--m-font-head);
+    font-style: italic;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--m-ink-sub);
+  }
+
+  /* Dish Row */
+  .dish-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .dish-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(128, 115, 95, 0.14);
+  }
+
+  .dish-item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .dish-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .dish-title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .dish-zh {
+    font-family: var(--m-font-head);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--m-ink);
+  }
+
+  .dish-orig-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 2px;
+  }
+
+  .dish-orig {
+    font-family: var(--m-font-head);
+    font-style: italic;
+    font-size: 13.5px;
+    color: var(--m-ink-sub);
+    line-height: 1.3;
+  }
+
+  .speak-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--m-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    opacity: 0.78;
+    transition: opacity 150ms ease, transform 140ms ease;
+  }
+
+  .speak-btn:active {
+    opacity: 1;
+    transform: scale(0.9);
+  }
+
+  .dish-desc {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--m-ink-sub);
+    margin-top: 4px;
+  }
+
+  /* Right Column: Price + Add / Stepper */
+  .dish-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    flex-shrink: 0;
+    padding-top: 1px;
+  }
+
+  .dish-price {
+    font-family: var(--m-font-head);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--m-ink);
+    white-space: nowrap;
+  }
+
+  .add-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--m-border);
+    background: var(--m-btn-bg);
+    color: var(--m-btn-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 150ms ease, transform 140ms ease;
+  }
+
+  .add-btn:active {
+    transform: scale(0.92);
+  }
+
+  .qty-stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 30px;
+    padding: 0 3px;
+    border-radius: var(--radius-pill);
+    background: var(--m-btn-active-bg);
+    color: var(--m-btn-active-ink);
+  }
+
+  .qty-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .qty-btn:active {
+    opacity: 0.7;
+  }
+
+  .qty-num {
+    min-width: 18px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  /* Bottom Order Bar (Matches Home Screen Design System) */
+  .bottom-order-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(16px);
+    border-top: 1px solid var(--border-card);
+    padding: 10px 16px 26px;
+    z-index: 20;
+  }
+
+  .order-cta {
+    width: 100%;
+    height: 52px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: var(--lime-pill);
+    color: var(--lime-pill-ink);
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(36, 65, 11, 0.12);
+    transition: transform 150ms ease, opacity 150ms ease;
+  }
+
+  .order-cta:active {
+    transform: scale(0.985);
+  }
+
+  .order-cta.is-empty {
+    background: var(--bg-pill);
+    color: var(--ink-secondary);
+    box-shadow: none;
+  }
+
+  .order-cta-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .order-count-badge {
+    min-width: 26px;
+    height: 26px;
+    padding: 0 7px;
+    border-radius: var(--radius-pill);
+    background: var(--ink-primary);
+    color: var(--lime-pill);
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .order-cta.is-empty .order-count-badge {
+    background: var(--ink-muted);
+    color: #ffffff;
+  }
+
+  .order-cta-label {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+
+  .order-cta-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .home-indicator {
+    position: absolute;
+    bottom: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 134px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--ink-primary);
+    opacity: 0.9;
+    z-index: 25;
+    pointer-events: none;
+  }
+
+  /* Bottom Sheets */
+  .sheet-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(17, 17, 17, 0.36);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms ease;
+    z-index: 40;
+  }
+
+  .sheet-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .sheet {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #ffffff;
+    border-radius: 26px 26px 0 0;
+    padding: 12px 20px 34px;
+    transform: translateY(100%);
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 50;
+    max-height: 78%;
+    overflow-y: auto;
+  }
+
+  .sheet.is-open {
+    transform: translateY(0);
+  }
+
+  .sheet-handle {
+    width: 36px;
+    height: 4px;
+    border-radius: 2px;
+    background: #dedede;
+    margin: 0 auto 14px;
+  }
+
+  .sheet-title {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    margin-bottom: 14px;
+  }
+
+  .lang-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .lang-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    background: var(--bg-surface);
+    border: 1.5px solid transparent;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-primary);
+    cursor: pointer;
+  }
+
+  .lang-option.is-selected {
+    background: var(--lime-pill);
+    border-color: var(--lime-pill-ink);
+    color: var(--lime-pill-ink);
+  }
+
+  /* Waiter Card Sheet */
+  .waiter-phrase {
+    background: var(--bg-surface);
+    border: 1.5px solid var(--border-card);
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+
+  .waiter-phrase-orig {
+    font-family: var(--font-bistro);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .waiter-phrase-zh {
+    font-size: 12px;
+    color: var(--ink-secondary);
+    margin-top: 2px;
+  }
+
+  .waiter-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .waiter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .waiter-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .waiter-item-orig {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .waiter-item-zh {
+    font-size: 12px;
+    color: var(--ink-secondary);
+    margin-top: 2px;
+  }
+
+  .waiter-qty {
+    background: var(--lime-pill);
+    color: var(--lime-pill-ink);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    flex-shrink: 0;
+  }
+
+  .sheet-primary-btn {
+    width: 100%;
+    height: 48px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: var(--ink-primary);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+
+  /* Toast */
+  .toast {
+    position: absolute;
+    top: 62px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-12px);
+    background: var(--ink-primary);
+    color: #ffffff;
+    padding: 9px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease, transform 200ms ease;
+    z-index: 60;
+    white-space: nowrap;
+  }
+
+  .toast.is-visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @keyframes riseIn {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-paper {
+      animation: none;
+    }
+  }
+</style>
+<link rel="icon" href="images/app-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<div class="stage">
+  <div class="app-shell" role="application" aria-label="Help me order! 翻譯菜單">
+
+    <!-- iOS Status Bar -->
+    <div class="status-bar" aria-hidden="true">
+      <span class="status-time">9:41</span>
+      <div class="status-icons">
+        <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor">
+          <rect x="0" y="7" width="3" height="5" rx="1"/>
+          <rect x="4.5" y="5" width="3" height="7" rx="1"/>
+          <rect x="9" y="2.5" width="3" height="9.5" rx="1"/>
+          <rect x="13.5" y="0" width="3" height="12" rx="1"/>
+        </svg>
+        <svg width="24" height="12" viewBox="0 0 24 12" fill="none">
+          <rect x="0.75" y="1" width="19.5" height="10" rx="2.5" stroke="currentColor" stroke-width="1.4"/>
+          <rect x="2.5" y="2.8" width="14" height="6.4" rx="1.2" fill="currentColor"/>
+          <path d="M22 4.2v3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Top App Bar -->
+    <header class="top-bar">
+      <div class="top-left">
+        <button type="button" class="icon-btn" id="backBtn" aria-label="返回首頁">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <div class="wordmark-mini" aria-label="Help me order!">
+        <span class="hmo-logo"><img class="hmo-mascot" src="images/mascot.svg" alt="" aria-hidden="true"><span class="hmo-wordmark" translate="no"><span class="w-help">help</span><span>me order!</span></span></span>
+      </div>
+      </div>
+
+      <button type="button" class="lang-trigger" id="langBtn" aria-haspopup="dialog" aria-expanded="false">
+        <span class="lang-dot" aria-hidden="true"></span>
+        <span id="currentLangLabel">FR → 繁體中文</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Menu Style Switcher -->
+    <div class="style-rail-wrap" role="tablist" aria-label="菜單風格">
+      <div class="style-rail" id="styleRail">
+        <button type="button" class="style-chip is-active" data-theme="bistro" role="tab" aria-selected="true">歐式小酒館</button>
+        <button type="button" class="style-chip" data-theme="chinese" role="tab" aria-selected="false">中式酒樓</button>
+        <button type="button" class="style-chip" data-theme="japanese" role="tab" aria-selected="false">日式和風</button>
+        <button type="button" class="style-chip" data-theme="chalkboard" role="tab" aria-selected="false">黑板咖啡館</button>
+        <button type="button" class="style-chip" data-theme="diner" role="tab" aria-selected="false">美式餐館</button>
+        <button type="button" class="style-chip" data-theme="nordic" role="tab" aria-selected="false">北歐極簡</button>
+      </div>
+    </div>
+
+    <!-- Scrollable Translated Menu -->
+    <main class="screen-scroll">
+      <article class="menu-paper" id="menuPaper" data-theme="bistro" aria-label="Chez Lumière 翻譯菜單">
+        <div class="menu-frame">
+          <header class="menu-header">
+            <div class="menu-eyebrow">Bistrot Parisien · La Carte</div>
+            <h1 class="restaurant-name" id="restaurantName">Chez Lumière</h1>
+            <div class="menu-submeta">
+              <span><span id="menuSrcLang">Français</span> → <span id="menuTargetLang">繁體中文</span></span>
+            </div>
+            <div class="menu-ornament" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"/>
+              </svg>
+            </div>
+          </header>
+
+          <div id="menuSections"></div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Bottom Order Summary Bar -->
+    <div class="bottom-order-bar">
+      <button type="button" class="order-cta" id="orderCta">
+        <span class="order-cta-left">
+          <span class="order-count-badge" id="totalCountBadge">3</span>
+          <span class="order-cta-label" id="orderCtaLabel">已點 3 份 · 給店員看</span>
+        </span>
+        <span class="order-cta-right">
+          <span id="totalPriceLabel">37 €</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+
+    <div class="home-indicator" aria-hidden="true"></div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Backdrop -->
+    <div class="sheet-backdrop" id="backdrop"></div>
+
+    <!-- Language Picker Sheet -->
+    <div class="sheet" id="langSheet" role="dialog" aria-modal="true" aria-labelledby="langSheetTitle">
+      <div class="sheet-handle"></div>
+      <h3 class="sheet-title" id="langSheetTitle">翻譯成</h3>
+      <div class="lang-grid" id="langGrid"></div>
+    </div>
+
+    <!-- Show to Waiter Sheet -->
+    <div class="sheet" id="waiterSheet" role="dialog" aria-modal="true" aria-labelledby="waiterSheetTitle">
+      <div class="sheet-handle"></div>
+      <h3 class="sheet-title" id="waiterSheetTitle">給店員看 · 點餐清單</h3>
+      <div class="waiter-phrase">
+        <div class="waiter-phrase-orig" id="waiterPhraseOrig">Bonjour, nous voudrions commander ceci, s'il vous plaît.</div>
+        <div class="waiter-phrase-zh" id="waiterPhraseZh">您好，我們想點以下這些餐點，謝謝。</div>
+      </div>
+      <div class="waiter-list" id="waiterList"></div>
+      <button type="button" class="sheet-primary-btn" id="speakOrderBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+          <path d="M19 5a9 9 0 0 1 0 14"/>
+        </svg>
+        <span>唸給店員聽</span>
+      </button>
+      <button type="button" class="sheet-primary-btn" id="listenBtn">🎤 聽店員說</button>
+      <div class="mt-heard" id="heardBox" hidden></div>
+    </div>
+
+  </div>
+</div>
+
+<script src="i18n.js"></script>
+<script src="samples.js"></script>
+<script src="app.js"></script>
+<script>
+  (function () {
+    const esc = MT.esc;
+    const STYLE_ID = 'bistro';
+    // 這頁的風格代號 → 我們的代號（頁面用 japanese / chalkboard 命名）
+    const CHIP_ID = {bistro: 'bistro', chinese: 'chinese', japanese: 'washoku', chalkboard: 'chalk', diner: 'diner', nordic: 'nordic'};
+
+    const menuSectionsEl = document.getElementById('menuSections');
+    const menuPaper = document.getElementById('menuPaper');
+    const orderCta = document.getElementById('orderCta');
+    const totalCountBadge = document.getElementById('totalCountBadge');
+    const orderCtaLabel = document.getElementById('orderCtaLabel');
+    const totalPriceLabel = document.getElementById('totalPriceLabel');
+    const backdrop = document.getElementById('backdrop');
+    const langSheet = document.getElementById('langSheet');
+    const waiterSheet = document.getElementById('waiterSheet');
+    const langGrid = document.getElementById('langGrid');
+    const waiterList = document.getElementById('waiterList');
+    const langBtn = document.getElementById('langBtn');
+    const currentLangLabel = document.getElementById('currentLangLabel');
+    const menuTargetLang = document.getElementById('menuTargetLang');
+    const menuSrcLang = document.getElementById('menuSrcLang');
+    const restaurantName = document.getElementById('restaurantName');
+    const waiterPhraseOrig = document.getElementById('waiterPhraseOrig');
+    const waiterPhraseZh = document.getElementById('waiterPhraseZh');
+    const toast = document.getElementById('toast');
+    let toastTimer = null;
+    let wasTranslating = false;
+    let items = {};
+    let vw = MT.view();
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 1800);
+    }
+
+    function updateOrderBar() {
+      totalCountBadge.textContent = vw.count;
+      totalPriceLabel.textContent = vw.totalText;
+      if (vw.count > 0) {
+        orderCta.classList.remove('is-empty');
+        orderCtaLabel.textContent = `已點 ${vw.count} 份 · 給店員看`;
+      } else {
+        orderCta.classList.add('is-empty');
+        orderCtaLabel.textContent = '尚未加點餐點';
+      }
+    }
+
+    function renderHeader() {
+      const title = (vw.restaurant || '') + ' 翻譯菜單';
+      menuPaper.setAttribute('aria-label', title);
+      restaurantName.textContent = vw.restaurant;
+      menuSrcLang.textContent = vw.srcName;
+      currentLangLabel.textContent = `${vw.srcShort} → ${vw.langLabel}`;
+      menuTargetLang.textContent = vw.langLabel;
+    }
+
+    function renderMenu() {
+      items = {};
+      menuSectionsEl.innerHTML = vw.sections.map((sec) => {
+        const rows = sec.items.map((item) => {
+          items[item.id] = item;
+          const actionHtml = item.qty > 0
+            ? `<div class="qty-stepper" aria-label="${esc(item.name)} 已點 ${item.qty} 份">
+                 <button type="button" class="qty-btn" data-action="dec" data-id="${esc(item.id)}" aria-label="減少一份">−</button>
+                 <span class="qty-num">${item.qty}</span>
+                 <button type="button" class="qty-btn" data-action="inc" data-id="${esc(item.id)}" aria-label="增加一份">＋</button>
+               </div>`
+            : `<button type="button" class="add-btn" data-action="inc" data-id="${esc(item.id)}" aria-label="加點 ${esc(item.name)}">
+                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                   <line x1="12" y1="5" x2="12" y2="19"/>
+                   <line x1="5" y1="12" x2="19" y2="12"/>
+                 </svg>
+               </button>`;
+          return `
+            <div class="dish-item" data-id="${esc(item.id)}">
+              <div class="dish-info">
+                <div class="dish-title-row">
+                  <div class="dish-zh">${esc(item.name)}</div>
+                </div>
+                <div class="dish-orig-row">
+                  <span class="dish-orig">${esc(item.orig)}</span>
+                  <button type="button" class="speak-btn" data-speak="${esc(item.id)}" aria-label="播報 ${esc(item.orig)}">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                      <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+                    </svg>
+                  </button>
+                </div>
+                ${item.desc ? `<p class="dish-desc">${esc(item.desc)}</p>` : ''}
+              </div>
+              <div class="dish-right">
+                ${item.price ? `<span class="dish-price">${esc(item.price)}</span>` : ''}
+                ${actionHtml}
+              </div>
+            </div>`;
+        }).join('');
+        const same = sec.title === sec.orig || !sec.orig;
+        return `
+          <section class="menu-section">
+            <div class="cat-header">
+              <h2 class="cat-zh">${esc(sec.title)}</h2>${same ? '' : `<span class="cat-orig">${esc(sec.orig)}</span>`}
+            </div>
+            <div class="dish-list">${rows}</div>
+          </section>`;
+      }).join('');
+    }
+
+    function renderWaiter() {
+      waiterPhraseOrig.textContent = vw.intro;
+      waiterPhraseZh.textContent = vw.introTr;
+      waiterPhraseZh.hidden = !vw.introTr;
+      waiterList.innerHTML = vw.lines.map((item) => `
+        <div class="waiter-row">
+          <div>
+            <div class="waiter-item-orig">${esc(item.orig)}</div>
+            <div class="waiter-item-zh">${esc(item.name)}${item.price ? ' · ' + esc(item.price) : ''}</div>
+          </div>
+          <span class="waiter-qty">× ${item.qty}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderLangGrid() {
+      langGrid.innerHTML = '';
+      MT.LANGS.forEach((lang) => {
+        const selected = lang.code === vw.lang;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'lang-option' + (selected ? ' is-selected' : '');
+        btn.innerHTML = `<span>${esc(lang.label)}</span>` + (selected
+          ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+          : '');
+        btn.addEventListener('click', () => {
+          closeSheets();
+          MT.setLang(lang.code);
+        });
+        langGrid.appendChild(btn);
+      });
+    }
+
+    function render() {
+      vw = MT.view();
+      renderHeader();
+      renderMenu();
+      updateOrderBar();
+      renderWaiter();
+      renderLangGrid();
+      if (vw.translating && !wasTranslating) showToast('翻譯中…');
+      wasTranslating = vw.translating;
+    }
+
+    menuSectionsEl.addEventListener('click', (e) => {
+      const speakBtn = e.target.closest('[data-speak]');
+      if (speakBtn) {
+        e.stopPropagation();
+        const item = items[speakBtn.dataset.speak];
+        if (item) MT.speakOriginal(item.orig, speakBtn);
+        return;
+      }
+      const actionBtn = e.target.closest('[data-action]');
+      if (actionBtn) {
+        e.stopPropagation();
+        MT.addQty(actionBtn.dataset.id, actionBtn.dataset.action === 'inc' ? 1 : -1);
+        return;
+      }
+      const row = e.target.closest('.dish-item');
+      if (row) MT.openDish(row.dataset.id);
+    });
+
+    /* Style Switcher */
+    function markStyle() {
+      document.querySelectorAll('.style-chip').forEach((c) => {
+        const on = CHIP_ID[c.dataset.theme] === STYLE_ID;
+        c.classList.toggle('is-active', on);
+        c.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    }
+    document.getElementById('styleRail').addEventListener('click', (e) => {
+      const chip = e.target.closest('.style-chip');
+      if (!chip) return;
+      const id = CHIP_ID[chip.dataset.theme];
+      if (id && id !== STYLE_ID) MT.setStyle(id);
+    });
+
+    /* Sheets */
+    function closeSheets() {
+      backdrop.classList.remove('is-open');
+      langSheet.classList.remove('is-open');
+      waiterSheet.classList.remove('is-open');
+      langBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    langBtn.addEventListener('click', () => {
+      renderLangGrid();
+      backdrop.classList.add('is-open');
+      langSheet.classList.add('is-open');
+      langBtn.setAttribute('aria-expanded', 'true');
+    });
+
+    orderCta.addEventListener('click', () => {
+      if (!vw.count) {
+        showToast('先點選想吃的菜');
+        return;
+      }
+      renderWaiter();
+      backdrop.classList.add('is-open');
+      waiterSheet.classList.add('is-open');
+    });
+
+    document.getElementById('speakOrderBtn').addEventListener('click', (e) => MT.speakOrder(e.currentTarget));
+    document.getElementById('listenBtn').addEventListener('click', (e) => MT.listen(e.currentTarget, document.getElementById('heardBox')));
+    document.getElementById('backBtn').addEventListener('click', () => MT.goHome());
+
+    backdrop.addEventListener('click', closeSheets);
+
+    MT.onChange(() => render());
+    markStyle();
+    render();
+  })();
+</script>
+</body>
+</html>

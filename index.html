@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Help me order!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-white: #ffffff;
+      --bg-cream: #f8f4e8;
+      --bg-dark: #0b0508;
+      --bg-screen: #f4f4f4;
+      --surface-panel: #fafafa;
+      --surface-well: #f1f1f1;
+      --surface-tile: #e8e4d8;
+      --surface-dark-card: #150f13;
+      --surface-dark-disc: #292127;
+      --border-dark: #241d22;
+      --border-light: #e4e4e4;
+      --border-subtle: #eeeeee;
+      --ink-primary: #111111;
+      --ink-inverse: #ffffff;
+      --ink-muted: #888888;
+      --ink-secondary: #555555;
+      --ink-meta: #999999;
+      --ink-dark-glyph: #8f818d;
+      --accent-black: #050505;
+      --tab-bar: #171717;
+      --tab-muted: #999999;
+      --radius-card: 20px;
+      --radius-row: 14px;
+      --radius-tile: 10px;
+      --radius-pill: 999px;
+      --shadow-panel: 0 10px 30px rgba(0, 0, 0, 0.07);
+      --shadow-float: 0 18px 40px rgba(0, 0, 0, 0.24);
+      --font-sans: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Noto Serif TC', serif;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      background: #e9e6de;
+      font-family: var(--font-sans);
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    /* App Shell: fills mobile viewport directly; centred 390x844 app canvas on desktop */
+    .app-viewport {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 430px;
+      max-height: 932px;
+      background: var(--bg-screen);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    @media (min-width: 500px) {
+      .app-shell {
+        width: 390px;
+        height: 844px;
+        border-radius: 44px;
+        box-shadow: 0 32px 80px rgba(0, 0, 0, 0.18), 0 0 0 8px #0d0d0f;
+      }
+    }
+
+    /* Status Bar */
+    .status-bar {
+      flex-shrink: 0;
+      height: 44px;
+      padding: 12px 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+      background: transparent;
+      z-index: 10;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+    }
+
+    .battery {
+      width: 22px;
+      height: 11px;
+      border: 1.5px solid currentColor;
+      border-radius: 3px;
+      padding: 1.5px;
+      position: relative;
+    }
+    .battery::after {
+      content: '';
+      position: absolute;
+      right: -3.5px;
+      top: 2.5px;
+      width: 2px;
+      height: 4px;
+      background: currentColor;
+      border-radius: 0 1px 1px 0;
+    }
+    .battery-fill {
+      width: 82%;
+      height: 100%;
+      background: currentColor;
+      border-radius: 1px;
+    }
+
+    /* App Header */
+    .app-header {
+      flex-shrink: 0;
+      padding: 8px 20px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 10;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mark-box {
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid var(--ink-primary);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 500;
+      line-height: 1;
+      background: var(--bg-white);
+    }
+
+    .header-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+    }
+
+    .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      cursor: pointer;
+      transition: background 150ms ease, transform 120ms ease;
+    }
+
+    .lang-pill:active {
+      transform: scale(0.97);
+      background: var(--surface-well);
+    }
+
+    .lang-pill svg {
+      width: 15px;
+      height: 15px;
+      color: var(--ink-secondary);
+    }
+
+    /* Scrollable Main Area */
+    .app-content {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 4px 20px 104px;
+      scrollbar-width: none;
+    }
+    .app-content::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-view {
+      display: none;
+      animation: fadeUp 320ms var(--ease-out) both;
+    }
+    .tab-view.is-active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* HOME: Primary Camera Hero Card */
+    .scan-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--bg-dark);
+      color: var(--ink-inverse);
+      min-height: 206px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-float);
+      margin-bottom: 22px;
+    }
+
+    .scan-card-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.48;
+      transform: scale(1.02);
+      transition: transform 900ms var(--ease-out);
+    }
+
+    .scan-card-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 6, 6, 0.35) 0%, rgba(8, 6, 6, 0.86) 100%);
+    }
+
+    .scan-card-top,
+    .scan-card-actions {
+      position: relative;
+      z-index: 2;
+    }
+
+    .scan-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 6px;
+    }
+
+    .scan-heading {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.6px;
+    }
+
+    .scan-card-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .btn-primary-light {
+      flex: 1;
+      height: 46px;
+      border: none;
+      border-radius: 13px;
+      background: #f5f5f5;
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 150ms ease, transform 120ms ease;
+    }
+
+    .btn-primary-light:hover { background: #ffffff; }
+    .btn-primary-light:active { transform: scale(0.97); }
+
+    .btn-secondary-glass {
+      height: 46px;
+      padding: 0 18px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      color: var(--ink-inverse);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: background 150ms ease, transform 120ms ease;
+    }
+
+    .btn-secondary-glass:active { transform: scale(0.97); }
+
+    /* Section Header */
+    .section-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--ink-secondary);
+    }
+
+    .section-link {
+      background: none;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    /* Menu Translation Panel (Juice-1 phone panel style) */
+    .menu-panel {
+      background: var(--surface-panel);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      box-shadow: var(--shadow-panel);
+      margin-bottom: 18px;
+    }
+
+    .menu-panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .rest-name {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      line-height: 1.2;
+    }
+
+    .rest-city {
+      font-size: 12px;
+      color: var(--ink-meta);
+      margin-top: 3px;
+    }
+
+    .play-all-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent-black);
+      color: var(--ink-inverse);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 120ms ease;
+    }
+    .play-all-btn:active { transform: scale(0.94); }
+
+    .dish-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dish-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 0;
+      border-top: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: opacity 150ms ease;
+    }
+
+    .dish-row:active {
+      opacity: 0.72;
+    }
+
+    .dish-thumb {
+      width: 56px;
+      height: 54px;
+      border-radius: 8px;
+      background: var(--surface-well);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .dish-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .dish-zh {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dish-orig {
+      font-size: 12px;
+      color: var(--ink-meta);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dish-action {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface-well);
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease;
+    }
+
+    .dish-action.is-added {
+      background: var(--accent-black);
+      color: var(--ink-inverse);
+    }
+
+    /* Recent Places Strip */
+    .recent-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .recent-chip {
+      background: var(--bg-cream);
+      border: 1px solid #eae4d5;
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 120ms ease;
+    }
+
+    .recent-chip:active { transform: scale(0.98); }
+
+    .recent-chip-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: -0.2px;
+    }
+
+    .recent-chip-city {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    /* FOOTPRINT TAB (Warm Cream #f8f4e8) */
+    .footprint-map {
+      position: relative;
+      height: 164px;
+      border-radius: 20px;
+      background: var(--bg-cream);
+      border: 1px solid #e6e0cf;
+      overflow: hidden;
+      margin-bottom: 16px;
+      padding: 14px;
+    }
+
+    .map-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(17, 17, 17, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 17, 17, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .map-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease, transform 150ms ease;
+    }
+
+    .map-pin.is-active {
+      background: var(--accent-black);
+      color: var(--ink-inverse);
+      border-color: var(--accent-black);
+      transform: translate(-50%, -50%) scale(1.06);
+      z-index: 3;
+    }
+
+    .map-pin-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .footprint-card {
+      background: var(--bg-white);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow-panel);
+      margin-bottom: 14px;
+    }
+
+    .fp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .fp-q-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .fp-toggle {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+      background: var(--surface-panel);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .fp-toggle.is-yes {
+      background: var(--bg-cream);
+      border-color: var(--ink-primary);
+      color: var(--ink-primary);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tag-pill {
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-tile);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .fp-note {
+      width: 100%;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--ink-primary);
+      background: var(--surface-panel);
+      resize: none;
+      outline: none;
+    }
+
+    /* ORDER LIST TAB */
+    .order-modes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .mode-btn {
+      padding: 12px 8px;
+      border-radius: 14px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-white);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease;
+    }
+
+    .mode-btn.is-active {
+      background: var(--accent-black);
+      color: var(--ink-inverse);
+      border-color: var(--accent-black);
+    }
+
+    .order-stage {
+      background: var(--bg-white);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow-panel);
+    }
+
+    .order-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .order-item:last-child { border-bottom: none; }
+
+    .order-orig-big {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .order-zh-sub {
+      font-size: 12px;
+      color: var(--ink-meta);
+      margin-top: 2px;
+    }
+
+    .qty-badge {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface-tile);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .listen-box {
+      display: none;
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--bg-dark);
+      color: var(--ink-inverse);
+      text-align: center;
+    }
+    .listen-box.is-open { display: block; }
+
+    .wave-bars {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 24px;
+      margin-bottom: 8px;
+    }
+
+    .wave-bars span {
+      width: 3px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--ink-inverse);
+      animation: wavePulse 900ms ease-in-out infinite;
+    }
+    .wave-bars span:nth-child(2) { animation-delay: 120ms; }
+    .wave-bars span:nth-child(3) { animation-delay: 240ms; }
+    .wave-bars span:nth-child(4) { animation-delay: 360ms; }
+    .wave-bars span:nth-child(5) { animation-delay: 480ms; }
+
+    @keyframes wavePulse {
+      0%, 100% { height: 6px; opacity: 0.45; }
+      50% { height: 22px; opacity: 1; }
+    }
+
+    /* SETTINGS TAB */
+    .settings-group {
+      background: var(--bg-white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-panel);
+    }
+
+    .settings-row {
+      width: 100%;
+      padding: 15px 16px;
+      border: none;
+      border-bottom: 1px solid var(--border-subtle);
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink-primary);
+      cursor: pointer;
+    }
+    .settings-row:last-child { border-bottom: none; }
+
+    .settings-val {
+      font-size: 13px;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Bottom Tab Bar (Juice-1 #171717 pill bar) */
+    .bottom-nav-wrap {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      z-index: 20;
+    }
+
+    .bottom-nav {
+      height: 62px;
+      border-radius: 22px;
+      background: var(--tab-bar);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+      padding: 0 6px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+    }
+
+    .nav-item {
+      border: none;
+      background: none;
+      color: var(--tab-muted);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 48px;
+      cursor: pointer;
+      position: relative;
+      transition: color 150ms ease;
+    }
+
+    .nav-item.is-active {
+      color: var(--ink-inverse);
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 4px;
+      right: 22%;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-cream);
+      color: var(--ink-primary);
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Sheets (Language Picker & Enlarged Dish Pronunciation) */
+    .sheet-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 6, 6, 0.56);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease;
+      z-index: 40;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .sheet-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet {
+      width: 100%;
+      border-radius: 28px 28px 0 0;
+      padding: 14px 20px 28px;
+      transform: translateY(100%);
+      transition: transform 320ms var(--ease-out);
+      max-height: 82%;
+      overflow-y: auto;
+    }
+
+    .sheet-backdrop.is-open .sheet {
+      transform: translateY(0);
+    }
+
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(136, 136, 136, 0.4);
+      margin: 0 auto 16px;
+    }
+
+    /* Dark Language Sheet (Juice-1 #0b0508 Languages chapter) */
+    .sheet-dark {
+      background: var(--bg-dark);
+      color: var(--ink-inverse);
+    }
+
+    .sheet-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .sheet-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+    }
+
+    .sheet-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: currentColor;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .lang-card {
+      padding: 14px 10px;
+      border-radius: 16px;
+      background: var(--surface-dark-card);
+      border: 1px solid var(--border-dark);
+      color: var(--ink-inverse);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 180ms ease, background 180ms ease;
+    }
+
+    .lang-card.is-selected {
+      border-color: rgba(255, 255, 255, 0.72);
+      background: var(--surface-dark-disc);
+    }
+
+    /* Light Dish Pronunciation Sheet */
+    .sheet-light {
+      background: var(--bg-white);
+      color: var(--ink-primary);
+    }
+
+    .dish-zoom-orig {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.8px;
+      margin-bottom: 6px;
+    }
+
+    .dish-zoom-zh {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-bottom: 20px;
+    }
+
+    .dish-zoom-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-speak-lg {
+      flex: 1;
+      height: 50px;
+      border-radius: 14px;
+      border: none;
+      background: var(--accent-black);
+      color: var(--ink-inverse);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .btn-add-lg {
+      height: 50px;
+      padding: 0 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-cream);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: absolute;
+      top: 54px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: var(--accent-black);
+      color: var(--ink-inverse);
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 200ms var(--ease-out);
+      z-index: 60;
+      white-space: nowrap;
+    }
+    .toast.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ---- 第二版接上真實功能時補的樣式：全部取自上面這套設計的顏色、圓角與元件 ---- */
+    .footprint-map { padding: 0; }
+    .footprint-map.is-tall { height: 240px; }
+    .fp-leaflet { position: absolute; inset: 0; background: var(--bg-cream); font-family: var(--font-sans); }
+    .fp-leaflet .leaflet-tile-pane { filter: grayscale(1) sepia(.18) contrast(.92) brightness(1.04); opacity: .75; }
+    .v2-pin { background: none; border: none; }
+    .v2-pin .map-pin { position: relative; white-space: nowrap; }
+    .menu-panel-head .rest-name { cursor: pointer; }
+    .dish-thumb.is-empty { background: var(--surface-tile); }
+    .recent-chip.is-active { border-color: var(--ink-primary); }
+    .recent-chip-meta { font-size: 11px; font-weight: 600; color: var(--ink-secondary); margin-top: 6px; }
+    .recent-strip.is-list { grid-template-columns: 1fr 1fr; }
+    .tag-filter { margin-bottom: 12px; }
+    .tag-pill.is-btn { border: 1px solid transparent; font-family: var(--font-sans); cursor: pointer; }
+    .tag-pill.is-btn.is-on { background: var(--accent-black); color: var(--ink-inverse); }
+    .tag-add { display: flex; gap: 8px; margin-bottom: 10px; }
+    .fp-input { flex: 1; min-width: 0; height: 36px; border: 1px solid var(--border-subtle); border-radius: 12px; padding: 0 12px; font-family: var(--font-sans); font-size: 13px; color: var(--ink-primary); background: var(--surface-panel); outline: none; }
+    .fp-input:focus, .fp-note:focus { border-color: var(--ink-primary); }
+    .fp-small-btn { height: 36px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--border-light); background: var(--bg-white); font-family: var(--font-sans); font-size: 12px; font-weight: 700; color: var(--ink-primary); cursor: pointer; }
+    .fp-actions { display: flex; justify-content: space-between; margin-top: 12px; }
+    .fp-actions .section-link { padding: 0; }
+    .demo-mark { font-size: 10px; font-weight: 700; color: var(--ink-meta); margin-left: 6px; letter-spacing: .4px; }
+    .order-intro { padding-bottom: 12px; border-bottom: 1px solid var(--border-subtle); }
+    .order-intro .order-orig-big { font-family: var(--font-serif); font-weight: 500; font-size: 17px; line-height: 1.4; }
+    .order-empty { padding: 20px 0; text-align: center; color: var(--ink-muted); font-size: 13px; }
+    .order-open-btn { display: block; margin: 0 auto; }
+    /* 三顆點餐按鈕：窄螢幕或長字（例如德文）時讓文字在按鈕內換行，不撐開互相擠壓 */
+    .order-modes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .mode-btn { min-width: 0; text-align: center; line-height: 1.25; overflow-wrap: anywhere; }
+    .mode-btn.mt-rec { background: var(--bg-dark); color: var(--ink-inverse); }
+    .mt-heard:not([hidden]) { margin-top: 14px; }
+    .settings-field { padding: 12px 16px; border-bottom: 1px solid var(--border-subtle); }
+    .settings-field:last-child { border-bottom: none; }
+    .settings-field label { display: block; font-size: 13px; font-weight: 600; color: var(--ink-secondary); margin-bottom: 8px; }
+    .settings-field .fp-input { width: 100%; height: 40px; }
+    .settings-line { display: flex; gap: 8px; }
+    .settings-note { font-size: 12px; line-height: 1.6; color: var(--ink-muted); padding: 14px 4px; }
+    .settings-save { width: 100%; justify-content: center; }
+    /* 電腦上：手機框高度不超過視窗，上下各留 24px，避免被切掉 */
+    @media (min-width: 500px) {
+      .app-shell { height: min(844px, calc(100vh - 48px)); height: min(844px, calc(100dvh - 48px)); }
+    }
+    .settings-adv { margin-top: 12px; }
+    .settings-adv summary { list-style: none; cursor: pointer; }
+    .settings-adv summary::-webkit-details-marker { display: none; }
+    .settings-adv:not([open]) summary { border-bottom: none; }
+    .settings-adv .adv-caret { transition: transform 150ms ease; }
+    .settings-adv[open] .adv-caret { transform: rotate(90deg); }
+    .settings-adv .adv-note { padding: 12px 16px 16px; }
+    .settings-save { margin-top: 16px; }
+    .dish-zoom-desc { font-size: 13px; color: var(--ink-secondary); line-height: 1.6; margin: -4px 0 14px; }
+    .dish-story { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border-subtle); }
+    .dish-story img { width: 100%; height: 170px; object-fit: cover; border-radius: var(--radius-row); margin-bottom: 12px; background: var(--surface-tile); }
+    .dish-story-badge { display: inline-block; margin-bottom: 8px; }
+    .dish-story p { font-size: 14px; line-height: 1.7; color: var(--ink-primary); }
+    .dish-story small { display: block; font-size: 11px; color: var(--ink-meta); margin-top: 10px; }
+    .sheet-light { max-height: 88%; overflow-y: auto; }
+  </style>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<link rel="icon" href="images/app-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+  <div class="app-viewport">
+    <div class="app-shell" role="application" aria-label="Help me order!">
+      <!-- Status Bar -->
+      <div class="status-bar">
+        <span>9:41</span>
+        <div class="status-icons" aria-hidden="true">
+          <span>5G</span>
+          <div class="battery"><div class="battery-fill"></div></div>
+        </div>
+      </div>
+
+      <!-- App Header -->
+      <header class="app-header">
+        <div class="brand-mark">
+          <img class="hmo-mascot" src="images/mascot.svg" alt="" aria-hidden="true" style="height:34px">
+          <span class="header-title" id="headerTitle"><span class="hmo-wordmark" translate="no"><span class="w-help">help</span><span>me order!</span></span></span>
+        </div>
+        <button class="lang-pill" id="openLangBtn" type="button" aria-label="切換翻譯語言">
+          <span id="currentLangLabel" translate="no">繁體中文</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </header>
+
+      <input type="file" id="camIn" accept="image/*" capture="environment" hidden>
+      <input type="file" id="albumIn" accept="image/*" multiple hidden>
+
+      <!-- Main Scrollable Content -->
+      <main class="app-content">
+        <!-- TAB 1: 首頁 -->
+        <section class="tab-view is-active" id="view-home" aria-label="首頁">
+          <div class="scan-card">
+            <img class="scan-card-bg" src="images/v2-0.jpg" alt="" />
+            <div class="scan-card-scrim"></div>
+            <div class="scan-card-top">
+              <div class="scan-eyebrow">AI 菜單辨識</div>
+              <h1 class="scan-heading">拍下菜單，立刻聽懂每一道菜</h1>
+            </div>
+            <div class="scan-card-actions">
+              <button class="btn-primary-light" id="scanCameraBtn" type="button">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                拍菜單
+              </button>
+              <button class="btn-secondary-glass" id="scanAlbumBtn" type="button">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                相簿
+              </button>
+            </div>
+          </div>
+
+          <div class="section-row">
+            <span class="section-label">最近翻譯</span>
+            <button class="section-link" type="button" id="openFullMenu">打開完整菜單</button>
+          </div>
+
+          <div class="menu-panel">
+            <div class="menu-panel-head">
+              <div>
+                <div class="rest-name" id="homeRestName" translate="no"></div>
+                <div class="rest-city" id="homeRestCity" translate="no"></div>
+              </div>
+              <button class="play-all-btn" id="playAllBtn" type="button" aria-label="播放點餐清單原文">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              </button>
+            </div>
+            <div class="dish-list" id="dishList"></div>
+          </div>
+
+          <div class="section-row">
+            <span class="section-label">去過的餐廳</span>
+            <button class="section-link" type="button" data-goto="footprint">足跡地圖</button>
+          </div>
+          <div class="recent-strip" id="recentStrip"></div>
+        </section>
+
+        <!-- TAB 2: 足跡 -->
+        <section class="tab-view" id="view-footprint" aria-label="足跡">
+          <div class="footprint-map is-tall" aria-label="去過的餐廳足跡地圖">
+            <div class="fp-leaflet" id="fpMap"></div>
+          </div>
+
+          <div class="tag-row tag-filter" id="labelFilter"></div>
+
+          <div class="footprint-card" id="footprintCard">
+            <div class="fp-head">
+              <div>
+                <div class="rest-name"><span id="fpName" translate="no"></span><span class="demo-mark" id="fpDemo" hidden>示範</span></div>
+                <div class="rest-city" id="fpCity" translate="no"></div>
+              </div>
+              <span class="tag-pill" id="fpDate"></span>
+            </div>
+
+            <div class="fp-q-group">
+              <button class="fp-toggle" id="fpTastyBtn" type="button">
+                <span>好吃嗎？</span>
+                <span id="fpTastyVal"></span>
+              </button>
+              <button class="fp-toggle" id="fpRevisitBtn" type="button">
+                <span>值得再去嗎？</span>
+                <span id="fpRevisitVal"></span>
+              </button>
+            </div>
+
+            <div class="tag-row" id="fpTags" translate="no"></div>
+            <div class="tag-add">
+              <input class="fp-input" id="fpTagInput" placeholder="自己取一個標籤，例如：甜點、約會" autocomplete="off" enterkeyhint="done">
+              <button class="fp-small-btn" id="fpTagAdd" type="button">加入</button>
+            </div>
+
+            <textarea class="fp-note" id="fpNote" rows="3" aria-label="筆記" placeholder="點了什麼、跟誰來、哪道最好吃…想記得的都可以寫"></textarea>
+
+            <div class="fp-actions">
+              <button class="section-link" type="button" id="fpOpenMenu">打開這份菜單</button>
+              <button class="section-link" type="button" id="fpDelete">刪除紀錄</button>
+            </div>
+          </div>
+
+          <div class="section-row">
+            <span class="section-label">所有餐廳</span>
+            <span class="section-link" id="fpCount"></span>
+          </div>
+          <div class="recent-strip is-list" id="allStrip"></div>
+        </section>
+
+        <!-- TAB 3: 點餐清單 -->
+        <section class="tab-view" id="view-order" aria-label="點餐清單">
+          <div class="order-modes">
+            <button class="mode-btn is-active" id="modeShow" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              給店員看
+            </button>
+            <button class="mode-btn" id="modeSpeak" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              唸給店員聽
+            </button>
+            <button class="mode-btn" id="modeListen" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+              聽店員說
+            </button>
+          </div>
+
+          <div class="order-stage">
+            <div class="rest-city" style="margin-bottom: 10px;" id="orderWhere" translate="no"></div>
+            <div id="orderItemsWrap"></div>
+            <div class="listen-box" id="listenBox">
+              <div class="wave-bars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div style="font-size: 13px; font-weight: 600;">正在聆聽店員回覆…</div>
+            </div>
+            <div class="mt-heard" id="heardOut" hidden></div>
+          </div>
+        </section>
+
+        <!-- TAB 4: 設定 -->
+        <section class="tab-view" id="view-settings" aria-label="設定">
+          <div class="settings-group">
+            <button class="settings-row" id="settingsLangBtn" type="button">
+              <span>翻譯語言</span>
+              <span class="settings-val"><span id="settingsLangVal" translate="no">繁體中文</span> ›</span>
+            </button>
+            <div class="settings-field">
+              <label for="sElVoice">播報聲音</label>
+              <div class="settings-line">
+                <select class="fp-input" id="sElVoice"></select>
+                <button class="fp-small-btn" id="loadVoices" type="button">載入</button>
+              </div>
+            </div>
+            <div class="settings-field">
+              <label for="sElModel">語音模型</label>
+              <select class="fp-input" id="sElModel">
+                <option value="eleven_multilingual_v2">Multilingual v2（品質較好）</option>
+                <option value="eleven_flash_v2_5">Flash v2.5（反應較快）</option>
+              </select>
+            </div>
+          </div>
+          <!-- 金鑰是開發者／示範用設定，平常收起來不給一般使用者看 -->
+          <details class="settings-group settings-adv">
+            <summary class="settings-row"><span>進階設定（API 金鑰）</span><span class="settings-val adv-caret">›</span></summary>
+            <div class="settings-field">
+              <label for="sOaKey">OpenAI API 金鑰（讀菜單、翻譯）</label>
+              <input class="fp-input" type="password" id="sOaKey" placeholder="sk-..." autocomplete="off">
+            </div>
+            <div class="settings-field">
+              <label for="sOaModel">OpenAI 模型</label>
+              <input class="fp-input" id="sOaModel" list="oaModels" autocomplete="off">
+              <datalist id="oaModels"><option value="gpt-5-mini"><option value="gpt-5"><option value="gpt-4.1-mini"></datalist>
+            </div>
+            <div class="settings-field">
+              <label for="sElKey">ElevenLabs API 金鑰（播報、聽店員說）</label>
+              <input class="fp-input" type="password" id="sElKey" autocomplete="off">
+            </div>
+            <p class="settings-note adv-note">金鑰只存在這支手機裡，只會直接送到 OpenAI 與 ElevenLabs。沒有 ElevenLabs 金鑰時，播報改用手機內建語音。</p>
+          </details>
+          <button class="btn-speak-lg settings-save" id="saveSettings" type="button">儲存設定</button>
+        </section>
+      </main>
+
+      <!-- Bottom Tab Bar -->
+      <nav class="bottom-nav-wrap" aria-label="主要分頁">
+        <div class="bottom-nav">
+          <button class="nav-item is-active" data-tab="home" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            首頁
+          </button>
+          <button class="nav-item" data-tab="footprint" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            足跡
+          </button>
+          <button class="nav-item" data-tab="order" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            點餐清單
+            <span class="nav-badge" id="orderBadge" hidden>0</span>
+          </button>
+          <button class="nav-item" data-tab="settings" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            設定
+          </button>
+        </div>
+      </nav>
+
+      <!-- Language Picker Sheet (9 Native Languages) -->
+      <div class="sheet-backdrop" id="langSheet" aria-hidden="true">
+        <div class="sheet sheet-dark" role="dialog" aria-label="選擇翻譯語言">
+          <div class="sheet-handle"></div>
+          <div class="sheet-title-row">
+            <span class="sheet-title">選擇語言</span>
+            <button class="sheet-close" data-close type="button" aria-label="關閉">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <div class="lang-grid" id="langGrid" translate="no"></div>
+        </div>
+      </div>
+
+      <!-- Enlarged Dish Pronunciation Sheet -->
+      <div class="sheet-backdrop" id="dishSheet" aria-hidden="true">
+        <div class="sheet sheet-light" role="dialog" aria-label="菜色原文發音">
+          <div class="sheet-handle"></div>
+          <div class="dish-zoom-orig" id="zoomOrig" translate="no"></div>
+          <div class="dish-zoom-zh" id="zoomZh" translate="no"></div>
+          <div class="dish-zoom-desc" id="zoomDesc" translate="no"></div>
+          <div class="dish-zoom-actions">
+            <button class="btn-speak-lg" id="zoomSpeakBtn" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              播放原文發音
+            </button>
+            <button class="btn-add-lg" id="zoomAddBtn" type="button">加入清單</button>
+          </div>
+          <div class="dish-story" id="zoomStory" hidden></div>
+        </div>
+      </div>
+
+      <!-- Toast -->
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+<script src="i18n.js"></script>
+<script src="samples.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  const $ = s => document.querySelector(s);
+  const esc = MT.esc, t = s => MT.t(s);
+  MT.store('mt.home', 'index.html');
+  let tab = 'home', selected = null, filterLabel = '', dishOpen = null;
+
+  /* ---------- 小工具 ---------- */
+  let toastTimer;
+  function showToast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('is-show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('is-show'), 2600); }
+  function openSheet(id) { const s = $('#' + id); s.classList.add('is-open'); s.setAttribute('aria-hidden', 'false'); }
+  function closeSheet(id) { const s = $('#' + id); s.classList.remove('is-open'); s.setAttribute('aria-hidden', 'true'); }
+  document.querySelectorAll('.sheet-backdrop').forEach(b => b.addEventListener('click', e => { if (e.target === b || e.target.closest('[data-close]')) closeSheet(b.id); }));
+  function dateOf(ts) { const d = new Date(ts); return d.getFullYear() + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + String(d.getDate()).padStart(2, '0'); }
+  const allLabels = () => [...new Set(MT.visits().flatMap(v => v.labels || []))];
+
+  /* ---------- 分頁 ---------- */
+  const TITLES = {home: 'Help me order!', footprint: '足跡地圖', order: '點餐清單', settings: '設定'};
+  function switchTab(name) {
+    tab = name;
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('is-active', n.dataset.tab === name));
+    document.querySelectorAll('.tab-view').forEach(v => v.classList.toggle('is-active', v.id === 'view-' + name));
+    // 首頁標題用 Logo 文字標誌，其他分頁用分頁名稱
+    if (name === 'home') $('#headerTitle').innerHTML = '<span class="hmo-wordmark" translate="no"><span class="w-help">help</span><span>me order!</span></span>';
+    else $('#headerTitle').textContent = TITLES[name];
+    $('.app-content').scrollTop = 0;
+    if (name === 'footprint') renderFootprint();
+    if (name === 'order') renderOrder();
+    if (name === 'settings') fillSettings();
+    history.replaceState(null, '', '#' + name);
+  }
+  document.querySelectorAll('.nav-item').forEach(n => n.addEventListener('click', () => switchTab(n.dataset.tab)));
+  document.addEventListener('click', e => { const g = e.target.closest('[data-goto]'); if (g) { if (g.dataset.visit) selected = g.dataset.visit; switchTab(g.dataset.goto); } });
+
+  /* ---------- 語言 ---------- */
+  function renderLang() {
+    const L = MT.langOf(MT.settings().lang).label;
+    $('#currentLangLabel').textContent = L; $('#settingsLangVal').textContent = L;
+    $('#langGrid').innerHTML = MT.LANGS.map(l => `<button class="lang-card${l.code === MT.settings().lang ? ' is-selected' : ''}" type="button" data-code="${l.code}">${esc(l.label)}</button>`).join('');
+  }
+  $('#openLangBtn').addEventListener('click', () => { renderLang(); openSheet('langSheet'); });
+  $('#settingsLangBtn').addEventListener('click', () => { renderLang(); openSheet('langSheet'); });
+  $('#langGrid').addEventListener('click', e => {
+    const b = e.target.closest('[data-code]'); if (!b) return;
+    MT.setLang(b.dataset.code); renderLang(); closeSheet('langSheet'); renderAll();
+    showToast(t('翻譯語言：' + MT.langOf(b.dataset.code).label));
+  });
+  MT.onChange && MT.onChange(() => renderAll());
+
+  /* ---------- 首頁 ---------- */
+  const PLUS = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+  const CHECK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+  const thumbs = {}; // 菜色小圖：示範餐廳用 Wikipedia 照片
+  async function dishThumb(v, id) {
+    const k = v.id + id; if (k in thumbs) return thumbs[k];
+    thumbs[k] = '';
+    const w = v.stories?.[id]?.wiki; if (!w) return '';
+    try {
+      const r = await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(w.replace(/ /g, '_')));
+      const d = await r.json(); thumbs[k] = d.thumbnail?.source || '';
+    } catch (e) {}
+    return thumbs[k];
+  }
+  function renderHome() {
+    const vw = MT.view(), v = vw.visit;
+    $('#homeRestName').textContent = vw.restaurant; $('#homeRestCity').textContent = vw.city;
+    const items = vw.sections.flatMap(s => s.items).slice(0, 4);
+    $('#dishList').innerHTML = items.map(i => `<div class="dish-row" data-dish="${esc(i.id)}">
+        <img class="dish-thumb is-empty" data-thumb="${esc(i.id)}" alt="" />
+        <div class="dish-info"><div class="dish-zh" translate="no">${esc(i.name)}</div><div class="dish-orig" translate="no">${esc(i.orig)}</div></div>
+        <button class="dish-action${i.qty ? ' is-added' : ''}" type="button" data-add="${esc(i.id)}" aria-label="加入點餐清單">${i.qty ? CHECK : PLUS}</button>
+      </div>`).join('');
+    items.forEach(async i => {
+      const src = (v.stories ? await dishThumb(v, i.id) : '') || (v.thumb || '');
+      const img = document.querySelector(`[data-thumb="${CSS.escape(i.id)}"]`);
+      if (img && src) { img.src = src; img.classList.remove('is-empty'); }
+    });
+    const others = MT.visits().filter(x => x.id !== v.id).slice(0, 2);
+    $('#recentStrip').innerHTML = others.map(chip).join('');
+    const n = vw.count; $('#orderBadge').hidden = !n; $('#orderBadge').textContent = n;
+  }
+  function chip(x) {
+    const r = [x.tasty, x.revisit].filter(Boolean).join('・');
+    return `<button class="recent-chip${x.id === selected && tab === 'footprint' ? ' is-active' : ''}" type="button" data-goto="footprint" data-visit="${esc(x.id)}">
+      <div class="recent-chip-name" translate="no">${esc(x.restaurant || '')}</div>
+      <div class="recent-chip-city" translate="no">${esc(x.city || '')}</div>
+      ${r ? `<div class="recent-chip-meta">${esc(r)}</div>` : ''}
+    </button>`;
+  }
+  $('#dishList').addEventListener('click', e => {
+    const a = e.target.closest('[data-add]');
+    if (a) { MT.addQty(a.dataset.add, MT.view().sections.flatMap(s => s.items).find(i => i.id === a.dataset.add).qty ? -99 : 1); renderHome(); return; }
+    const r = e.target.closest('[data-dish]'); if (r) openDish(r.dataset.dish);
+  });
+  $('#openFullMenu').addEventListener('click', () => MT.openVisit(MT.view().visit.id));
+  $('#homeRestName').addEventListener('click', () => MT.openVisit(MT.view().visit.id));
+  $('#playAllBtn').addEventListener('click', e => {
+    const vw = MT.view();
+    if (vw.count) return MT.speakOrder(e.currentTarget);
+    MT.speakOriginal(vw.sections.flatMap(s => s.items).slice(0, 4).map(i => i.orig).join('. '), e.currentTarget);
+  });
+
+  /* ---------- 菜色放大 ---------- */
+  function openDish(id) {
+    const it = MT.view().sections.flatMap(s => s.items).find(i => i.id === id); if (!it) return;
+    dishOpen = id;
+    $('#zoomOrig').textContent = it.orig; $('#zoomZh').textContent = it.name !== it.orig ? it.name : '';
+    $('#zoomDesc').textContent = it.desc || it.origDesc || '';
+    $('#zoomAddBtn').textContent = t(it.qty ? '完成' : '加入清單');
+    const box = $('#zoomStory'); box.hidden = true; box.innerHTML = '';
+    openSheet('dishSheet');
+    MT.dishStory(id).then(d => {
+      if (dishOpen !== id || !d || (!d.story && !d.image)) return;
+      box.innerHTML = `${d.image ? `<img src="${esc(d.image)}" alt="">` : ''}${d.badge ? `<span class="tag-pill dish-story-badge" translate="no">★ ${esc(d.badge)}</span>` : ''}
+        <p translate="no">${esc(d.story || '')}</p><small>${d.image ? '照片：Wikipedia · ' : ''}介紹由 AI 整理，僅供參考</small>`;
+      box.hidden = false;
+    }).catch(err => { if (dishOpen === id) { box.innerHTML = `<small>${esc(err.message)}</small>`; box.hidden = false; } });
+  }
+  $('#zoomSpeakBtn').addEventListener('click', e => { const it = MT.view().sections.flatMap(s => s.items).find(i => i.id === dishOpen); it && MT.speakOriginal(it.orig, e.currentTarget); });
+  $('#zoomAddBtn').addEventListener('click', () => {
+    const it = MT.view().sections.flatMap(s => s.items).find(i => i.id === dishOpen);
+    if (it && !it.qty) { MT.addQty(dishOpen, 1); showToast(t('已加入點餐清單')); }
+    closeSheet('dishSheet'); renderHome();
+  });
+
+  /* ---------- 拍菜單 ---------- */
+  async function runScan(files) {
+    if (!files.length) return;
+    MT.loading(t('AI 正在讀菜單，翻譯成' + MT.langOf(MT.settings().lang).label + '…\n大約 20–60 秒'));
+    try { const id = await MT.scan(files); MT.loading(''); MT.openVisit(id); }
+    catch (e) { MT.loading(''); showToast(e.message); }
+  }
+  $('#scanCameraBtn').addEventListener('click', () => $('#camIn').click());
+  $('#scanAlbumBtn').addEventListener('click', () => $('#albumIn').click());
+  $('#camIn').addEventListener('change', e => { runScan([...e.target.files]); e.target.value = ''; });
+  $('#albumIn').addEventListener('change', e => { runScan([...e.target.files]); e.target.value = ''; });
+
+  /* ---------- 足跡 ---------- */
+  let map = null;
+  function drawMap(list) {
+    if (!window.L) return;
+    if (!map) {
+      map = L.map('fpMap', {zoomControl: false, attributionControl: true});
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: '© OpenStreetMap', maxZoom: 19}).addTo(map);
+      map._pins = L.layerGroup().addTo(map);
+    }
+    map.invalidateSize(); map._pins.clearLayers();
+    const pts = list.filter(v => v.lat != null);
+    pts.forEach(v => {
+      const icon = L.divIcon({className: 'v2-pin', iconSize: null,
+        html: `<span class="map-pin${v.id === selected ? ' is-active' : ''}" translate="no"><span class="map-pin-dot"></span>${esc(v.city || v.restaurant || '')}</span>`});
+      L.marker([v.lat, v.lng], {icon, zIndexOffset: v.id === selected ? 1000 : 0}).on('click', () => { selected = v.id; renderFootprint(); }).addTo(map._pins);
+    });
+    if (pts.length === 1) map.setView([pts[0].lat, pts[0].lng], 12);
+    else if (pts.length) map.fitBounds(pts.map(v => [v.lat, v.lng]), {padding: [36, 36], maxZoom: 12});
+    else map.setView([48, 8], 3);
+  }
+  const TASTY = ['', '好吃', '普通', '不推'], REVISIT = ['', '值得再去', '一次就好'];
+  function renderFootprint() {
+    const all = MT.visits();
+    const labels = allLabels();
+    if (filterLabel && !labels.includes(filterLabel)) filterLabel = '';
+    const shown = filterLabel ? all.filter(v => (v.labels || []).includes(filterLabel)) : all;
+    if (!shown.find(v => v.id === selected)) selected = (shown[0] || all[0]).id;
+    $('#labelFilter').innerHTML = labels.length ? `<button class="tag-pill is-btn${filterLabel ? '' : ' is-on'}" type="button" data-filter="">全部</button>` +
+      labels.map(l => `<button class="tag-pill is-btn${l === filterLabel ? ' is-on' : ''}" type="button" data-filter="${esc(l)}" translate="no">#${esc(l)}</button>`).join('') : '';
+    const v = MT.getVisit(selected);
+    $('#fpName').textContent = v.restaurant || ''; $('#fpCity').textContent = v.city || '';
+    $('#fpDemo').hidden = !v.demo; $('#fpDate').textContent = dateOf(v.createdAt);
+    $('#fpTastyBtn').classList.toggle('is-yes', !!v.tasty); $('#fpTastyVal').textContent = v.tasty || '—';
+    $('#fpRevisitBtn').classList.toggle('is-yes', !!v.revisit); $('#fpRevisitVal').textContent = v.revisit || '—';
+    $('#fpTags').innerHTML = (v.labels || []).map(l => `<button class="tag-pill is-btn" type="button" data-unlabel="${esc(l)}">#${esc(l)} ×</button>`).join('');
+    if (document.activeElement !== $('#fpNote')) $('#fpNote').value = v.note || '';
+    $('#fpDelete').hidden = !!v.demo;
+    $('#fpCount').textContent = t(`已記錄 ${all.length} 間餐廳`);
+    $('#allStrip').innerHTML = shown.map(chip).join('');
+    drawMap(shown);
+  }
+  function update(fn) { const v = MT.getVisit(selected); if (!v) return; fn(v); MT.saveVisit(v); renderFootprint(); renderHome(); }
+  const cycle = (arr, cur) => arr[(arr.indexOf(cur || '') + 1) % arr.length];
+  $('#fpTastyBtn').addEventListener('click', () => update(v => v.tasty = cycle(TASTY, v.tasty)));
+  $('#fpRevisitBtn').addEventListener('click', () => update(v => v.revisit = cycle(REVISIT, v.revisit)));
+  function addTag() {
+    const l = $('#fpTagInput').value.trim().slice(0, 20); if (!l) return;
+    $('#fpTagInput').value = '';
+    update(v => { v.labels = v.labels || []; if (!v.labels.includes(l)) v.labels.push(l); });
+  }
+  $('#fpTagAdd').addEventListener('click', addTag);
+  $('#fpTagInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addTag(); } });
+  $('#fpTags').addEventListener('click', e => { const b = e.target.closest('[data-unlabel]'); if (b) update(v => v.labels = (v.labels || []).filter(x => x !== b.dataset.unlabel)); });
+  let noteTimer;
+  $('#fpNote').addEventListener('input', e => { clearTimeout(noteTimer); const id = selected, txt = e.target.value; noteTimer = setTimeout(() => { const v = MT.getVisit(id); if (v) { v.note = txt.trim(); MT.saveVisit(v); } }, 400); });
+  $('#labelFilter').addEventListener('click', e => { const b = e.target.closest('[data-filter]'); if (b) { filterLabel = b.dataset.filter; renderFootprint(); } });
+  $('#fpOpenMenu').addEventListener('click', () => MT.openVisit(selected));
+  $('#fpDelete').addEventListener('click', () => {
+    const v = MT.getVisit(selected); if (!v || v.demo) return;
+    if (!confirm(t(`刪除「${v.restaurant || '這間餐廳'}」的紀錄？刪除後無法復原。`))) return;
+    MT.deleteVisit(selected); selected = null; renderFootprint(); renderHome(); showToast(t('已刪除'));
+  });
+
+  /* ---------- 點餐清單 ---------- */
+  function renderOrder() {
+    const vw = MT.view();
+    $('#orderWhere').textContent = [vw.restaurant, vw.city].filter(Boolean).join(' · ');
+    if (!vw.count) {
+      $('#orderItemsWrap').innerHTML = `<div class="order-empty">這份菜單還沒點任何東西。打開菜單，按「＋」加點想吃的菜。</div>
+        <button class="section-link order-open-btn" type="button" id="orderOpenMenu">打開菜單</button>`;
+      $('#orderOpenMenu').addEventListener('click', () => MT.openVisit(vw.visit.id));
+      return;
+    }
+    $('#orderItemsWrap').innerHTML = (vw.intro ? `<div class="order-intro"><div class="order-orig-big" translate="no">${esc(vw.intro)}</div>${vw.introTr ? `<div class="order-zh-sub" translate="no">${esc(vw.introTr)}</div>` : ''}</div>` : '') +
+      vw.lines.map(i => `<div class="order-item"><div><div class="order-orig-big" translate="no">${esc(i.orig)}</div><div class="order-zh-sub" translate="no">${esc(i.name !== i.orig ? i.name : '')}</div></div><div class="qty-badge">×${i.qty}</div></div>`).join('');
+  }
+  const modes = ['modeShow', 'modeSpeak', 'modeListen'];
+  const setMode = id => modes.forEach(m => $('#' + m).classList.toggle('is-active', m === id));
+  $('#modeShow').addEventListener('click', () => { setMode('modeShow'); $('#listenBox').classList.remove('is-open'); });
+  $('#modeSpeak').addEventListener('click', e => {
+    setMode('modeSpeak');
+    if (!MT.view().count) return showToast(t('先點選想吃的菜'));
+    MT.speakOrder(e.currentTarget);
+  });
+  $('#modeListen').addEventListener('click', e => {
+    setMode('modeListen');
+    const btn = e.currentTarget;
+    MT.listen(btn, $('#heardOut'));
+    setTimeout(() => $('#listenBox').classList.toggle('is-open', btn.classList.contains('mt-rec')), 50);
+  });
+  new MutationObserver(() => { if (!$('#modeListen').classList.contains('mt-rec')) $('#listenBox').classList.remove('is-open'); })
+    .observe($('#modeListen'), {attributes: true, attributeFilter: ['class']});
+
+  /* ---------- 設定 ---------- */
+  function fillSettings() {
+    const s = MT.settings();
+    $('#sOaKey').value = s.oaKey || ''; $('#sOaModel').value = s.oaModel || ''; $('#sElKey').value = s.elKey || ''; $('#sElModel').value = s.elModel || 'eleven_multilingual_v2';
+    $('#sElVoice').innerHTML = s.elVoice ? `<option value="${esc(s.elVoice)}">${esc(s.elVoiceName || s.elVoice)}</option>` : `<option value="">${esc(t('先填金鑰，再按「載入」'))}</option>`;
+  }
+  $('#loadVoices').addEventListener('click', async e => {
+    const key = $('#sElKey').value.trim(); if (!key) return showToast(t('請先填 ElevenLabs 金鑰'));
+    const btn = e.currentTarget; btn.classList.add('mt-busy');
+    try {
+      const res = await fetch('https://api.elevenlabs.io/v1/voices', {headers: {'xi-api-key': key}});
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(t('ElevenLabs 錯誤：') + (d.detail?.message || d.detail || res.status));
+      const cur = $('#sElVoice').value;
+      $('#sElVoice').innerHTML = (d.voices || []).map(v => `<option value="${esc(v.voice_id)}">${esc(v.name)}${v.labels?.accent ? '（' + esc(v.labels.accent) + '）' : ''}</option>`).join('');
+      if (cur) $('#sElVoice').value = cur;
+      showToast(t(`載入了 ${(d.voices || []).length} 個聲音`));
+    } catch (err) { showToast(err.message); }
+    finally { btn.classList.remove('mt-busy'); }
+  });
+  $('#saveSettings').addEventListener('click', () => {
+    const v = $('#sElVoice');
+    MT.saveSettings({oaKey: $('#sOaKey').value.trim(), oaModel: $('#sOaModel').value.trim() || 'gpt-5-mini', elKey: $('#sElKey').value.trim(),
+      elVoice: v.value, elVoiceName: v.selectedOptions[0]?.textContent || '', elModel: $('#sElModel').value});
+    showToast(t('設定已儲存'));
+  });
+
+  /* ---------- 開始 ---------- */
+  function renderAll() { renderHome(); if (tab === 'footprint') renderFootprint(); if (tab === 'order') renderOrder(); }
+  renderLang(); renderHome();
+  const start = location.hash.slice(1);
+  switchTab(TITLES[start] ? start : 'home');
+})();
+</script>
+</body>
+</html>

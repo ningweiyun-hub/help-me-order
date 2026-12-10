@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Help me order! — Chez Lumière 翻譯菜單</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-page: #ffffff;
+    --bg-surface: #f7f7f7;
+    --bg-screen: #f5f5f5;
+    --bg-pill: #eeeeee;
+    --bg-dark: #000000;
+
+    --ink-primary: #111111;
+    --ink-secondary: #888888;
+    --ink-muted: #999999;
+    --ink-on-dark: #ffffff;
+
+    --brand-menu: #34d400;
+    --brand-glyph: #31d600;
+
+    --lime-pill: #effeae;
+    --lime-pill-ink: #24410b;
+    --lime-tile: #e9fb9e;
+    --lime-check: #eaffb0;
+    --lime-check-ink: #25440b;
+
+    --border-subtle: #f4f4f4;
+    --border-card: #f0f0f0;
+
+    --radius-card: 24px;
+    --radius-tile: 12px;
+    --radius-pill: 40px;
+
+    --font-sans: 'Arimo', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: 'Noto Serif TC', Georgia, serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    height: 100%;
+    font-family: var(--font-sans);
+    background: #ecece9;
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Center iPhone viewport on desktop, edge-to-edge on actual mobile */
+  .stage {
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+
+  .app-shell {
+    position: relative;
+    width: 390px;
+    height: 844px;
+    background: var(--bg-page);
+    border-radius: 44px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(17, 17, 17, 0.08);
+  }
+
+  @media (max-width: 430px) {
+    .stage {
+      padding: 0;
+      background: var(--bg-page);
+    }
+    .app-shell {
+      width: 100%;
+      height: 100dvh;
+      border-radius: 0;
+      box-shadow: none;
+    }
+  }
+
+  /* iOS Status Bar */
+  .status-bar {
+    flex-shrink: 0;
+    height: 50px;
+    padding: 14px 26px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-page);
+    z-index: 10;
+  }
+
+  .status-time {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: var(--ink-primary);
+  }
+
+  .status-icons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink-primary);
+  }
+
+  /* App Top Bar */
+  .top-bar {
+    flex-shrink: 0;
+    padding: 6px 16px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--bg-page);
+    border-bottom: 1px solid var(--border-subtle);
+    z-index: 10;
+  }
+
+  .back-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-card);
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 150ms ease, transform 140ms ease;
+  }
+
+  .back-btn:active {
+    transform: scale(0.95);
+    background: var(--bg-pill);
+  }
+
+  .top-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .pill-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 34px;
+    padding: 0 11px 0 10px;
+    background: var(--bg-surface);
+    border: 1.5px solid var(--border-card);
+    border-radius: var(--radius-pill);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-primary);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 160ms ease, transform 140ms ease;
+  }
+
+  .pill-trigger:active {
+    transform: scale(0.97);
+    background: var(--bg-pill);
+  }
+
+  .lang-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--brand-glyph);
+    flex-shrink: 0;
+  }
+
+  .style-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background: #b83b2a;
+    flex-shrink: 0;
+    transform: rotate(45deg);
+  }
+
+  /* Scrollable Main Area */
+  .screen-scroll {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 14px 16px 112px;
+    background: #f3f2ee;
+    scrollbar-width: none;
+  }
+  .screen-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* =========================================================
+     MENU PAPER — DEFAULT: 日式和風 (Wafu)
+     ========================================================= */
+  .menu-paper {
+    --paper-bg: #faf6ec;
+    --paper-border: #d8ceba;
+    --paper-inner: #e4dbc9;
+    --paper-ink: #1f1b16;
+    --paper-sub: #6c6255;
+    --paper-desc: #564e44;
+    --paper-accent: #b83b2a;
+    --paper-rule: #e2d8c5;
+    --paper-ordered-bg: rgba(184, 59, 42, 0.045);
+
+    position: relative;
+    background: var(--paper-bg);
+    border: 1px solid var(--paper-border);
+    border-radius: 6px;
+    padding: 8px;
+    box-shadow: 0 6px 22px rgba(31, 27, 22, 0.08), 0 1px 2px rgba(31, 27, 22, 0.05);
+    color: var(--paper-ink);
+    font-family: var(--font-serif);
+    animation: riseIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: background 240ms ease, border-color 240ms ease, color 240ms ease;
+  }
+
+  /* Subtle washi paper texture */
+  .menu-paper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background-image:
+      radial-gradient(rgba(130, 110, 80, 0.045) 1px, transparent 0),
+      radial-gradient(rgba(130, 110, 80, 0.03) 1px, transparent 0);
+    background-size: 18px 18px, 11px 11px;
+    background-position: 0 0, 5px 5px;
+  }
+
+  .menu-inner-frame {
+    position: relative;
+    border: 1px solid var(--paper-inner);
+    padding: 20px 16px 22px;
+  }
+
+  /* Wafu corner ornaments */
+  .corner-mark {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-color: var(--paper-accent);
+    border-style: solid;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .corner-mark.tl { top: 4px; left: 4px; border-width: 1.5px 0 0 1.5px; }
+  .corner-mark.tr { top: 4px; right: 4px; border-width: 1.5px 1.5px 0 0; }
+  .corner-mark.bl { bottom: 4px; left: 4px; border-width: 0 0 1.5px 1.5px; }
+  .corner-mark.br { bottom: 4px; right: 4px; border-width: 0 1.5px 1.5px 0; }
+
+  /* Menu Header */
+  .menu-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--paper-rule);
+    margin-bottom: 18px;
+  }
+
+  .menu-header-text {
+    min-width: 0;
+  }
+
+  .menu-kicker {
+    font-family: var(--font-sans);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--paper-sub);
+    margin-bottom: 5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .menu-restaurant {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    color: var(--paper-ink);
+  }
+
+  .menu-subtitle {
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    color: var(--paper-sub);
+    margin-top: 4px;
+  }
+
+  /* Traditional Vermilion Hanko Stamp */
+  .hanko-seal {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border: 1.5px solid var(--paper-accent);
+    border-radius: 4px;
+    color: var(--paper-accent);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    justify-items: center;
+    font-family: var(--font-serif);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 2px;
+    transform: rotate(-3deg);
+    opacity: 0.88;
+    user-select: none;
+  }
+
+  /* Category Section */
+  .menu-section {
+    margin-bottom: 22px;
+  }
+
+  .menu-section:last-child {
+    margin-bottom: 0;
+  }
+
+  .category-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--paper-rule);
+  }
+
+  .category-bar {
+    width: 3px;
+    height: 15px;
+    background: var(--paper-accent);
+    border-radius: 1px;
+    flex-shrink: 0;
+  }
+
+  .category-zh {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--paper-ink);
+  }
+
+  .category-orig {
+    font-size: 12px;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--paper-sub);
+    letter-spacing: 0.02em;
+  }
+
+  /* Dish List */
+  .dish-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .dish-item {
+    position: relative;
+    padding: 10px 10px 11px;
+    margin: 0 -10px;
+    border-radius: 10px;
+    border-bottom: 1px dashed var(--paper-rule);
+    transition: background 180ms ease;
+  }
+
+  .dish-item:last-child {
+    border-bottom: none;
+  }
+
+  .dish-item.is-ordered {
+    background: var(--paper-ordered-bg);
+  }
+
+  .dish-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .dish-titles {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .dish-name {
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--paper-ink);
+    letter-spacing: 0.01em;
+  }
+
+  .dish-orig-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  .dish-orig {
+    font-size: 11.5px;
+    font-style: italic;
+    color: var(--paper-sub);
+    line-height: 1.3;
+  }
+
+  .speak-mini {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--paper-sub);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color 140ms ease, background 140ms ease;
+  }
+
+  .speak-mini:active {
+    background: rgba(0, 0, 0, 0.06);
+    color: var(--paper-ink);
+  }
+
+  .dish-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    padding-top: 1px;
+  }
+
+  .dish-price {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--paper-ink);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* Add / Quantity Stepper Controls (App UI overlay) */
+  .add-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1.5px solid var(--paper-border);
+    background: #ffffff;
+    color: var(--ink-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1;
+    transition: transform 130ms ease, background 150ms ease, border-color 150ms ease;
+  }
+
+  .add-btn:active {
+    transform: scale(0.92);
+    background: var(--lime-pill);
+    border-color: var(--lime-pill-ink);
+  }
+
+  .qty-stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 30px;
+    padding: 0 3px;
+    background: var(--lime-pill);
+    border: 1.5px solid var(--lime-pill-ink);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-sans);
+  }
+
+  .qty-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--lime-pill-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  .qty-btn:active {
+    background: rgba(36, 65, 11, 0.12);
+  }
+
+  .qty-num {
+    min-width: 16px;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--lime-pill-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dish-desc {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--paper-desc);
+    margin-top: 6px;
+    padding-right: 4px;
+  }
+
+  /* =========================================================
+     ALTERNATE MENU STYLES (Interactive Switcher)
+     ========================================================= */
+  .menu-paper.theme-bistro {
+    --paper-bg: #fffdf8;
+    --paper-border: #cbbca4;
+    --paper-inner: #2c2824;
+    --paper-ink: #1e1b18;
+    --paper-sub: #74695c;
+    --paper-desc: #524a40;
+    --paper-accent: #7a2626;
+    --paper-rule: #e4dacb;
+    --paper-ordered-bg: rgba(122, 38, 38, 0.045);
+    border-radius: 4px;
+  }
+  .menu-paper.theme-chinese {
+    --paper-bg: #fcf7ee;
+    --paper-border: #c93b2b;
+    --paper-inner: #d6a24b;
+    --paper-ink: #241914;
+    --paper-sub: #825d49;
+    --paper-desc: #5a4236;
+    --paper-accent: #b9261a;
+    --paper-rule: #ead6ba;
+    --paper-ordered-bg: rgba(185, 38, 26, 0.05);
+  }
+  .menu-paper.theme-chalkboard {
+    --paper-bg: #232826;
+    --paper-border: #3d4440;
+    --paper-inner: #4d5752;
+    --paper-ink: #f4f2eb;
+    --paper-sub: #b5b9b3;
+    --paper-desc: #cfd2cc;
+    --paper-accent: #e9fb9e;
+    --paper-rule: #3a423e;
+    --paper-ordered-bg: rgba(233, 251, 158, 0.08);
+    font-family: var(--font-sans);
+  }
+  .menu-paper.theme-diner {
+    --paper-bg: #fff9f0;
+    --paper-border: #d94136;
+    --paper-inner: #244b7a;
+    --paper-ink: #192231;
+    --paper-sub: #647182;
+    --paper-desc: #445061;
+    --paper-accent: #d94136;
+    --paper-rule: #e6dccd;
+    --paper-ordered-bg: rgba(217, 65, 54, 0.05);
+    font-family: var(--font-sans);
+  }
+  .menu-paper.theme-nordic {
+    --paper-bg: #ffffff;
+    --paper-border: #e7e7e4;
+    --paper-inner: transparent;
+    --paper-ink: #171717;
+    --paper-sub: #858580;
+    --paper-desc: #5a5a55;
+    --paper-accent: #171717;
+    --paper-rule: #efefef;
+    --paper-ordered-bg: #f6f8f0;
+    border-radius: 16px;
+    font-family: var(--font-sans);
+  }
+  .menu-paper.theme-nordic .corner-mark,
+  .menu-paper.theme-nordic .hanko-seal {
+    display: none;
+  }
+  .menu-paper.theme-chalkboard .add-btn {
+    background: #313835;
+    border-color: #55605b;
+    color: #f4f2eb;
+  }
+
+  /* =========================================================
+     BOTTOM ORDER BAR (Follows Home Screen Design System)
+     ========================================================= */
+  .order-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(16px);
+    border-top: 1px solid var(--border-card);
+    padding: 12px 16px 28px;
+    z-index: 20;
+  }
+
+  .order-cta {
+    width: 100%;
+    height: 52px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: var(--lime-pill);
+    color: var(--lime-pill-ink);
+    padding: 0 8px 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-sans);
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(36, 65, 11, 0.12);
+    transition: transform 140ms ease, opacity 160ms ease;
+  }
+
+  .order-cta:active {
+    transform: scale(0.985);
+  }
+
+  .order-cta.is-empty {
+    background: var(--bg-pill);
+    color: var(--ink-secondary);
+    box-shadow: none;
+  }
+
+  .order-cta-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .order-count-dot {
+    min-width: 26px;
+    height: 26px;
+    padding: 0 7px;
+    border-radius: var(--radius-pill);
+    background: var(--ink-primary);
+    color: var(--lime-pill);
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .order-cta.is-empty .order-count-dot {
+    background: #d5d5d5;
+    color: #ffffff;
+  }
+
+  .order-cta-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--ink-primary);
+    color: var(--lime-pill);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .order-cta.is-empty .order-cta-icon {
+    background: #d5d5d5;
+    color: #ffffff;
+  }
+
+  .home-indicator {
+    position: absolute;
+    bottom: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 134px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--ink-primary);
+    opacity: 0.9;
+    z-index: 25;
+    pointer-events: none;
+  }
+
+  /* Bottom Sheet Modal */
+  .sheet-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(17, 17, 17, 0.36);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms ease;
+    z-index: 40;
+  }
+
+  .sheet-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .sheet {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #ffffff;
+    border-radius: 26px 26px 0 0;
+    padding: 12px 20px 34px;
+    transform: translateY(100%);
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 50;
+    max-height: 75%;
+    overflow-y: auto;
+  }
+
+  .sheet.is-open {
+    transform: translateY(0);
+  }
+
+  .sheet-handle {
+    width: 36px;
+    height: 4px;
+    border-radius: 2px;
+    background: #dedede;
+    margin: 0 auto 14px;
+  }
+
+  .sheet-title {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    margin-bottom: 14px;
+  }
+
+  .option-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    background: var(--bg-surface);
+    border: 1.5px solid transparent;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink-primary);
+    cursor: pointer;
+    transition: background 140ms ease, border-color 140ms ease;
+  }
+
+  .option-btn.is-selected {
+    background: var(--lime-pill);
+    border-color: var(--lime-pill-ink);
+    color: var(--lime-pill-ink);
+  }
+
+  /* Waiter Order Preview Sheet */
+  .waiter-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .waiter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--bg-surface);
+    border-radius: 16px;
+  }
+
+  .waiter-orig {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .waiter-zh {
+    font-size: 12px;
+    color: var(--ink-secondary);
+    margin-top: 2px;
+  }
+
+  .waiter-qty {
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--lime-pill);
+    color: var(--lime-pill-ink);
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .sheet-primary-btn {
+    width: 100%;
+    height: 48px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: var(--ink-primary);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  /* Toast */
+  .toast {
+    position: absolute;
+    top: 62px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-12px);
+    background: var(--ink-primary);
+    color: #ffffff;
+    padding: 9px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease, transform 200ms ease;
+    z-index: 60;
+    white-space: nowrap;
+  }
+
+  .toast.is-visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @keyframes riseIn {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-paper {
+      animation: none;
+    }
+  }
+</style>
+<link rel="icon" href="images/app-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<div class="stage">
+  <div class="app-shell" role="application" aria-label="Help me order! 翻譯後菜單">
+
+    <!-- iOS Status Bar -->
+    <div class="status-bar" aria-hidden="true">
+      <span class="status-time">9:41</span>
+      <div class="status-icons">
+        <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor">
+          <rect x="0" y="7" width="3" height="5" rx="1"/>
+          <rect x="4.5" y="5" width="3" height="7" rx="1"/>
+          <rect x="9" y="2.5" width="3" height="9.5" rx="1"/>
+          <rect x="13.5" y="0" width="3" height="12" rx="1"/>
+        </svg>
+        <svg width="24" height="12" viewBox="0 0 24 12" fill="none">
+          <rect x="0.75" y="1" width="19.5" height="10" rx="2.5" stroke="currentColor" stroke-width="1.4"/>
+          <rect x="2.5" y="2.8" width="14" height="6.4" rx="1.2" fill="currentColor"/>
+          <path d="M22 4.2v3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- App Top Bar -->
+    <header class="top-bar">
+      <button type="button" class="back-btn" id="backBtn" aria-label="返回首頁">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+      </button>
+
+      <div class="top-controls">
+        <button type="button" class="pill-trigger" id="styleBtn" aria-haspopup="dialog" aria-expanded="false">
+          <span class="style-dot" aria-hidden="true"></span>
+          <span id="currentStyleLabel">日式和風</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+
+        <button type="button" class="pill-trigger" id="langBtn" aria-haspopup="dialog" aria-expanded="false">
+          <span class="lang-dot" aria-hidden="true"></span>
+          <span id="currentLangLabel">繁體中文</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Scrollable Translated Menu Area -->
+    <main class="screen-scroll">
+      <article class="menu-paper" id="menuPaper" aria-label="Chez Lumière 翻譯後菜單">
+        <div class="menu-inner-frame">
+          <span class="corner-mark tl" aria-hidden="true"></span>
+          <span class="corner-mark tr" aria-hidden="true"></span>
+          <span class="corner-mark bl" aria-hidden="true"></span>
+          <span class="corner-mark br" aria-hidden="true"></span>
+
+          <header class="menu-header">
+            <div class="menu-header-text">
+              <div class="menu-kicker">
+                <span id="menuKicker">Français → 繁體中文</span>
+              </div>
+              <h1 class="menu-restaurant" id="menuRestaurant">Chez Lumière</h1>
+              <div class="menu-subtitle" id="menuSubtitle">御献立・已翻譯 8 道料理</div>
+            </div>
+            <div class="hanko-seal" aria-hidden="true">
+              <span>お</span><span>品</span><span>書</span><span>き</span>
+            </div>
+          </header>
+
+          <div id="menuSections"></div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Bottom Order Bar -->
+    <div class="order-bar">
+      <button type="button" class="order-cta" id="orderCtaBtn">
+        <span class="order-cta-left">
+          <span class="order-count-dot" id="orderCountBadge">3</span>
+          <span id="orderCtaLabel">已點 3 份 · 給店員看</span>
+        </span>
+        <span class="order-cta-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+
+    <div class="home-indicator" aria-hidden="true"></div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Backdrop -->
+    <div class="sheet-backdrop" id="backdrop"></div>
+
+    <!-- Language Picker Sheet -->
+    <div class="sheet" id="langSheet" role="dialog" aria-modal="true" aria-labelledby="langSheetTitle">
+      <div class="sheet-handle"></div>
+      <h3 class="sheet-title" id="langSheetTitle">翻譯成</h3>
+      <div class="option-grid" id="langGrid"></div>
+    </div>
+
+    <!-- Menu Style Picker Sheet -->
+    <div class="sheet" id="styleSheet" role="dialog" aria-modal="true" aria-labelledby="styleSheetTitle">
+      <div class="sheet-handle"></div>
+      <h3 class="sheet-title" id="styleSheetTitle">菜單風格</h3>
+      <div class="option-grid" id="styleGrid"></div>
+    </div>
+
+    <!-- Show to Waiter Sheet -->
+    <div class="sheet" id="waiterSheet" role="dialog" aria-modal="true" aria-labelledby="waiterSheetTitle">
+      <div class="sheet-handle"></div>
+      <h3 class="sheet-title" id="waiterSheetTitle">給店員看（Français）</h3>
+      <div class="waiter-list" id="waiterList"></div>
+      <button type="button" class="sheet-primary-btn" id="speakOrderBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+          <path d="M19 5a10 10 0 0 1 0 14"/>
+        </svg>
+        <span>唸給店員聽</span>
+      </button>
+      <button type="button" class="sheet-primary-btn" id="listenBtn">🎤 聽店員說</button>
+      <div class="mt-heard" id="heardOut" hidden></div>
+    </div>
+
+  </div>
+</div>
+
+<script src="i18n.js"></script>
+<script src="samples.js"></script>
+<script src="app.js"></script>
+<script>
+  (function () {
+    const esc = MT.esc;
+    const STYLE_ID = 'washoku';
+    let vw = MT.view();
+    let wasTranslating = false;
+
+    const menuSectionsEl = document.getElementById('menuSections');
+    const orderCtaBtn = document.getElementById('orderCtaBtn');
+    const orderCountBadge = document.getElementById('orderCountBadge');
+    const orderCtaLabel = document.getElementById('orderCtaLabel');
+
+    const backdrop = document.getElementById('backdrop');
+    const langSheet = document.getElementById('langSheet');
+    const styleSheet = document.getElementById('styleSheet');
+    const waiterSheet = document.getElementById('waiterSheet');
+    const langGrid = document.getElementById('langGrid');
+    const styleGrid = document.getElementById('styleGrid');
+    const waiterList = document.getElementById('waiterList');
+
+    const langBtn = document.getElementById('langBtn');
+    const styleBtn = document.getElementById('styleBtn');
+    const currentLangLabel = document.getElementById('currentLangLabel');
+    const toast = document.getElementById('toast');
+    const speakOrderBtn = document.getElementById('speakOrderBtn');
+    const listenBtn = document.getElementById('listenBtn');
+    const heardEl = document.getElementById('heardOut');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 1800);
+    }
+
+    function closeSheets() {
+      backdrop.classList.remove('is-open');
+      langSheet.classList.remove('is-open');
+      styleSheet.classList.remove('is-open');
+      waiterSheet.classList.remove('is-open');
+      langBtn.setAttribute('aria-expanded', 'false');
+      styleBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    function dishCount() {
+      return vw.sections.reduce((n, s) => n + s.items.length, 0);
+    }
+
+    function updateOrderBar() {
+      orderCountBadge.textContent = vw.count;
+      if (vw.count > 0) {
+        orderCtaLabel.textContent = `已點 ${vw.count} 份 · ${vw.totalText} · 給店員看`;
+        orderCtaBtn.classList.remove('is-empty');
+      } else {
+        orderCtaLabel.textContent = '尚未加點餐點';
+        orderCtaBtn.classList.add('is-empty');
+      }
+    }
+
+    function renderHeader() {
+      document.getElementById('menuKicker').textContent = `${vw.srcName} → ${vw.langLabel}`;
+      document.getElementById('menuRestaurant').textContent = vw.restaurant;
+      document.getElementById('menuSubtitle').textContent = `御献立・已翻譯 ${dishCount()} 道料理`;
+      document.getElementById('menuPaper').setAttribute('aria-label', `${vw.restaurant} 翻譯後菜單`);
+      currentLangLabel.textContent = vw.langLabel;
+      document.getElementById('waiterSheetTitle').textContent = `給店員看（${vw.srcName}）`;
+    }
+
+    function renderMenu() {
+      menuSectionsEl.innerHTML = vw.sections.map((section) => `
+        <section class="menu-section">
+          <div class="category-head">
+            <span class="category-bar" aria-hidden="true"></span>
+            <h2 class="category-zh">${esc(section.title)}</h2>
+            ${section.title !== section.orig && section.orig ? `<span class="category-orig">${esc(section.orig)}</span>` : ''}
+          </div>
+          <div class="dish-list">
+            ${section.items.map((item) => {
+              const controlHtml = item.qty > 0
+                ? `<div class="qty-stepper" aria-label="${esc(item.name)} 已點 ${item.qty} 份">
+                     <button type="button" class="qty-btn" data-action="dec" data-id="${esc(item.id)}" aria-label="減少一份">−</button>
+                     <span class="qty-num">${item.qty}</span>
+                     <button type="button" class="qty-btn" data-action="inc" data-id="${esc(item.id)}" aria-label="增加一份">＋</button>
+                   </div>`
+                : `<button type="button" class="add-btn" data-action="inc" data-id="${esc(item.id)}" aria-label="加點 ${esc(item.name)}">＋</button>`;
+              return `
+              <div class="dish-item${item.qty > 0 ? ' is-ordered' : ''}" data-dish="${esc(item.id)}">
+                <div class="dish-top">
+                  <div class="dish-titles">
+                    <div class="dish-name">${esc(item.name)}</div>
+                    <div class="dish-orig-row">
+                      <span class="dish-orig">${esc(item.orig)}</span>
+                      <button type="button" class="speak-mini" data-speak="${esc(item.id)}" aria-label="播報原文 ${esc(item.orig)}">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                          <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="dish-right">
+                    ${item.price ? `<span class="dish-price">${esc(item.price)}</span>` : ''}
+                    ${controlHtml}
+                  </div>
+                </div>
+                ${item.desc ? `<p class="dish-desc">${esc(item.desc)}</p>` : ''}
+              </div>`;
+            }).join('')}
+          </div>
+        </section>
+      `).join('');
+    }
+
+    function renderWaiter() {
+      const phrase = `
+        <div class="waiter-row">
+          <div>
+            <div class="waiter-orig">${esc(vw.intro)}</div>
+            ${vw.introTr ? `<div class="waiter-zh">${esc(vw.introTr)}</div>` : ''}
+          </div>
+        </div>`;
+      waiterList.innerHTML = phrase + vw.lines.map((item) => `
+        <div class="waiter-row">
+          <div>
+            <div class="waiter-orig">${esc(item.orig)}</div>
+            <div class="waiter-zh">${esc(item.name)}${item.price ? ' · ' + esc(item.price) : ''}</div>
+          </div>
+          <span class="waiter-qty">× ${item.qty}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderLangGrid() {
+      langGrid.innerHTML = '';
+      MT.LANGS.forEach((lang) => {
+        const sel = lang.code === vw.lang;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn' + (sel ? ' is-selected' : '');
+        btn.innerHTML = `<span>${esc(lang.label)}</span>` + (sel
+          ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+          : '');
+        btn.addEventListener('click', () => {
+          closeSheets();
+          if (lang.code !== vw.lang) MT.setLang(lang.code);
+        });
+        langGrid.appendChild(btn);
+      });
+    }
+
+    function renderStyleGrid() {
+      styleGrid.innerHTML = '';
+      MT.STYLES.forEach((st) => {
+        const sel = st.id === STYLE_ID;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn' + (sel ? ' is-selected' : '');
+        btn.innerHTML = `<span>${esc(st.label)}</span>` + (sel
+          ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+          : '');
+        btn.addEventListener('click', () => {
+          closeSheets();
+          if (st.id !== STYLE_ID) MT.setStyle(st.id);
+        });
+        styleGrid.appendChild(btn);
+      });
+    }
+
+    function render() {
+      vw = MT.view();
+      renderHeader();
+      renderMenu();
+      updateOrderBar();
+      renderWaiter();
+      renderLangGrid();
+      renderStyleGrid();
+      if (vw.translating && !wasTranslating) showToast('翻譯中…');
+      wasTranslating = vw.translating;
+    }
+
+    menuSectionsEl.addEventListener('click', (e) => {
+      const actionBtn = e.target.closest('[data-action]');
+      if (actionBtn) {
+        e.stopPropagation();
+        MT.addQty(actionBtn.dataset.id, actionBtn.dataset.action === 'inc' ? 1 : -1);
+        return;
+      }
+
+      const speakBtn = e.target.closest('[data-speak]');
+      if (speakBtn) {
+        e.stopPropagation();
+        const item = vw.sections.flatMap((s) => s.items).find((i) => i.id === speakBtn.dataset.speak);
+        if (item) MT.speakOriginal(item.orig, speakBtn);
+        return;
+      }
+
+      const row = e.target.closest('[data-dish]');
+      if (row) MT.openDish(row.dataset.dish);
+    });
+
+    langBtn.addEventListener('click', () => {
+      renderLangGrid();
+      backdrop.classList.add('is-open');
+      langSheet.classList.add('is-open');
+      langBtn.setAttribute('aria-expanded', 'true');
+    });
+
+    styleBtn.addEventListener('click', () => {
+      renderStyleGrid();
+      backdrop.classList.add('is-open');
+      styleSheet.classList.add('is-open');
+      styleBtn.setAttribute('aria-expanded', 'true');
+    });
+
+    orderCtaBtn.addEventListener('click', () => {
+      if (!vw.count) {
+        showToast('先點選想吃的菜');
+        return;
+      }
+      renderWaiter();
+      backdrop.classList.add('is-open');
+      waiterSheet.classList.add('is-open');
+    });
+
+    speakOrderBtn.addEventListener('click', () => {
+      MT.speakOrder(speakOrderBtn);
+    });
+
+    listenBtn.addEventListener('click', () => {
+      MT.listen(listenBtn, heardEl);
+    });
+
+    document.getElementById('backBtn').addEventListener('click', () => {
+      MT.goHome();
+    });
+
+    backdrop.addEventListener('click', closeSheets);
+
+    MT.onChange(() => render());
+    render();
+  })();
+</script>
+</body>
+</html>
