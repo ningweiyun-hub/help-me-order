@@ -1484,7 +1484,7 @@
     const pts = list.filter(v => v.lat != null);
     pts.forEach(v => {
       const icon = L.divIcon({className: 'v2-pin', iconSize: null,
-        html: `<span class="map-pin${v.id === selected ? ' is-active' : ''}" translate="no"><span class="map-pin-dot"></span>${esc(v.city || v.restaurant || '')}</span>`});
+        html: `<span class="map-pin${v.id === selected ? ' is-active' : ''}" translate="no"><span class="map-pin-dot"></span>${esc(v.restaurant || v.city || '')}</span>`});
       L.marker([v.lat, v.lng], {icon, zIndexOffset: v.id === selected ? 1000 : 0}).on('click', () => { selected = v.id; renderFootprint(); }).addTo(map._pins);
     });
     if (pts.length === 1) map.setView([pts[0].lat, pts[0].lng], 12);
