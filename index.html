@@ -1120,7 +1120,7 @@
     <div class="app-shell" role="application" aria-label="Help me order!">
       <!-- Status Bar -->
       <div class="status-bar">
-        <span>9:41</span>
+        <span id="statusClock" translate="no">9:41</span>
         <div class="status-icons" aria-hidden="true">
           <span>5G</span>
           <div class="battery"><div class="battery-fill"></div></div>
@@ -1588,6 +1588,9 @@
     clearTimeout(pokeTimer); pokeTimer = setTimeout(showScanStep, 2200);
   });
   $('#scanMascot').addEventListener('animationend', e => { if (e.animationName === 'swHop') e.currentTarget.classList.remove('is-hop'); });
+  // 電腦上手機框左上角的時間：顯示現在時間，每 15 秒更新
+  function tickClock() { const d = new Date(); $('#statusClock').textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); }
+  tickClock(); setInterval(tickClock, 15000);
   async function runScan(files) {
     if (!files.length) return;
     scanWait(true);
